@@ -3,6 +3,7 @@ import { CUTOFFS, CAMPUS_NAMES, ALL_PROGRAMS, AFFILIATED_COLLEGES } from '../dat
 import { getPhaseCutoff } from '../utils/calculations';
 import InfoDisclaimer from './common/InfoDisclaimer';
 import RelatedTools from './common/RelatedTools';
+import { Cutoff, PageHeader, btn, card, field, h2 } from './common/ui';
 import type { TabId } from './App';
 import type { CampusKey, FeeType, PriorityOption, PriorityLists } from '../types';
 
@@ -10,6 +11,17 @@ export interface PriorityGeneratorProps {
   isDark?: boolean;
   onNavigateTab?: (tab: TabId) => void;
 }
+
+const campusLabel = (o: PriorityOption) =>
+  o.campus === 'Affiliated' ? o.campusName : (CAMPUS_NAMES[o.campus as CampusKey] || o.campusName);
+const feeLabel = (o: PriorityOption) =>
+  o.fee === 'FullFee' ? 'Full fee' : o.fee === 'Regular' ? 'Regular' : 'Affiliated private';
+
+const TIERS = [
+  { key: 'ambitious', title: 'Reach', hint: 'Put these first. Their past cutoffs are a little ahead of your rank, and the auto-upgrade moves you here if seats open in later rounds.' },
+  { key: 'match', title: 'Target', hint: 'Put these in the middle. Past cutoffs sit close to your rank.' },
+  { key: 'safety', title: 'Safety', hint: 'Put these last. Past cutoffs closed well after your rank.' }
+] as const;
 
 /**
  * Builds the universe of admission options from historical constituent cutoffs and affiliated benchmarks
@@ -52,7 +64,7 @@ function getAllPriorityOptions(): PriorityOption[] {
         prog: fullProg,
         fee: 'Affiliated',
         cutoff: cutoffNum,
-        notes: `${col.location} • Approx ${col.fee}`
+        notes: `${col.location}, approx. ${col.fee}`
       });
     });
   });
@@ -60,7 +72,7 @@ function getAllPriorityOptions(): PriorityOption[] {
   return options;
 }
 
-export default function PriorityGenerator({ isDark = false, onNavigateTab }: PriorityGeneratorProps) {
+export default function PriorityGenerator({ onNavigateTab }: PriorityGeneratorProps) {
   const [priorityRank, setPriorityRank] = useState('');
   const [selectedFaculty, setSelectedFaculty] = useState('ALL');
   const [priorityLists, setPriorityLists] = useState<PriorityLists | null>(null);
@@ -70,7 +82,7 @@ export default function PriorityGenerator({ isDark = false, onNavigateTab }: Pri
   const calculatePriorities = (rankInput: string, facultyFilter = selectedFaculty) => {
     const r = parseInt(rankInput, 10);
     if (!r || r < 1 || r > 15000) {
-      setValidationError('Please enter a valid official merit rank between 1 and 15,000.');
+      setValidationError('Enter a merit rank between 1 and 15,000.');
       setPriorityLists(null);
       return;
     }
@@ -195,39 +207,20 @@ export default function PriorityGenerator({ isDark = false, onNavigateTab }: Pri
 
   const copyToClipboard = () => {
     if (!priorityLists) return;
-    const facultyLabel = selectedFaculty === 'ALL' ? 'All Faculties (Student Trend)' : selectedFaculty;
-    let text = `IOE Admission Priority Form Sequence Recommendation\n`;
-    text += `Reference Merit Rank: #${priorityRank}\n`;
-    text += `Discipline Preference: ${facultyLabel}\n`;
-    text += `Counseling Note: Sequence is ordered based on historical student demand & closing ranks. You must prioritize the faculty of your genuine passion. IOE auto-upgrades upwards only (never downgrades).\n\n`;
+    let text = `IOE priority form order\n`;
+    text += `Rank: ${priorityRank}\n`;
+    text += `Discipline: ${selectedFaculty === 'ALL' ? 'All disciplines' : selectedFaculty}\n`;
+    text += `Order follows past closing ranks and demand. Put what you actually want to study first: IOE only moves you up your list, never down.\n`;
 
     let index = 1;
-    if (priorityLists.ambitious.length) {
-      text += `[Tier 1: Ambitious (Reach) — Place at the Top of your Form]\n`;
-      priorityLists.ambitious.forEach(o => {
-        const cName = o.campus === 'Affiliated' ? o.campusName : (CAMPUS_NAMES[o.campus as CampusKey] || o.campusName);
-        const feeLabel = o.fee === 'FullFee' ? 'Full Fee' : o.fee === 'Regular' ? 'Regular' : 'Affiliated Private';
-        text += `${index++}. ${cName} - ${o.prog} (${feeLabel}) [Historical Cutoff: ~${o.cutoff}]\n`;
+    TIERS.forEach(t => {
+      const list = priorityLists[t.key];
+      if (!list.length) return;
+      text += `\n${t.title}\n`;
+      list.forEach(o => {
+        text += `${index++}. ${campusLabel(o)} - ${o.prog} (${feeLabel(o)}), past cutoff about ${o.cutoff}\n`;
       });
-      text += `\n`;
-    }
-    if (priorityLists.match.length) {
-      text += `[Tier 2: Realistic (Target Match) — Place in the Middle]\n`;
-      priorityLists.match.forEach(o => {
-        const cName = o.campus === 'Affiliated' ? o.campusName : (CAMPUS_NAMES[o.campus as CampusKey] || o.campusName);
-        const feeLabel = o.fee === 'FullFee' ? 'Full Fee' : o.fee === 'Regular' ? 'Regular' : 'Affiliated Private';
-        text += `${index++}. ${cName} - ${o.prog} (${feeLabel}) [Historical Cutoff: ~${o.cutoff}]\n`;
-      });
-      text += `\n`;
-    }
-    if (priorityLists.safety.length) {
-      text += `[Tier 3: Safety (High Probability Backups) — Place at the Bottom]\n`;
-      priorityLists.safety.forEach(o => {
-        const cName = o.campus === 'Affiliated' ? o.campusName : (CAMPUS_NAMES[o.campus as CampusKey] || o.campusName);
-        const feeLabel = o.fee === 'FullFee' ? 'Full Fee' : o.fee === 'Regular' ? 'Regular' : 'Affiliated Private';
-        text += `${index++}. ${cName} - ${o.prog} (${feeLabel}) [Historical Cutoff: ~${o.cutoff}]\n`;
-      });
-    }
+    });
 
     navigator.clipboard.writeText(text).then(() => {
       setCopied(true);
@@ -236,55 +229,35 @@ export default function PriorityGenerator({ isDark = false, onNavigateTab }: Pri
   };
 
   return (
-    <div className="animate-fadeIn">
-      
-      <header className="mb-10 max-w-3xl">
-        <h1 className="text-3xl sm:text-4xl font-semibold text-slate-900 leading-tight tracking-[-0.01em] print:text-black">Priority form optimizer</h1>
-        <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">Build a reach, target and safety order for your counseling form from your rank, past cutoffs and the IOE auto-upgrade rule.</p>
-      </header>
+    <div className="animate-fadeIn max-w-3xl">
+      <PageHeader title="Priority form optimizer">
+        Build a reach, target and safety order for your counseling form from your rank, past cutoffs and the IOE auto-upgrade rule.
+      </PageHeader>
 
-      {/* Validation Error Alert */}
-      {validationError && (
-        <div className="mb-6 p-4 rounded-xl border border-rose-300 bg-rose-50 text-rose-800 text-xs sm:text-sm flex items-start gap-3 shadow-2xs animate-fadeIn" role="alert">
-          <svg className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-          </svg>
+      <form onSubmit={generatePriority} className={`${card} p-5 sm:p-6 print:hidden`}>
+        <div className="grid sm:grid-cols-2 gap-5">
           <div>
-            <strong className="font-semibold block text-sm mb-0.5">Input Error</strong>
-            <span>{validationError}</span>
-          </div>
-        </div>
-      )}
-
-      <form onSubmit={generatePriority} className="bg-slate-50 border border-slate-200 p-4 sm:p-5 rounded-xl print:hidden flex flex-col gap-4">
-        <div className="grid sm:grid-cols-2 gap-4">
-          <div>
-            <label htmlFor="priority-rank-input" className="block text-xs font-semibold text-slate-700 mb-1.5">
-              Your Official IOE Merit Rank <span className="text-rose-500">*</span>
-            </label>
-            <input 
+            <label htmlFor="priority-rank-input" className={field.label}>Your merit rank</label>
+            <input
               id="priority-rank-input"
-              type="number" 
+              type="number"
               inputMode="numeric"
               pattern="[0-9]*"
-              placeholder="e.g. 1450" 
-              className="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 font-mono text-base focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-2xs"
-              value={priorityRank} 
+              placeholder="e.g. 1450"
+              className={`${field.input} font-mono`}
+              value={priorityRank}
               onChange={(e) => {
                 setPriorityRank(e.target.value);
                 if (validationError) setValidationError(null);
-              }} 
-              required 
-              min="1" 
+              }}
+              required
+              min="1"
               max="15000"
             />
-            <p className="text-xs text-slate-500 mt-1">Accepts any rank between 1 and 15,000.</p>
+            <p className={field.hint}>Any rank from 1 to 15,000</p>
           </div>
-
           <div>
-            <label htmlFor="priority-faculty-filter" className="block text-xs font-semibold text-slate-700 mb-1.5">
-              Faculty / Discipline Preference
-            </label>
+            <label htmlFor="priority-faculty-filter" className={field.label}>Discipline</label>
             <select
               id="priority-faculty-filter"
               value={selectedFaculty}
@@ -292,229 +265,90 @@ export default function PriorityGenerator({ isDark = false, onNavigateTab }: Pri
                 setSelectedFaculty(e.target.value);
                 if (priorityRank) calculatePriorities(priorityRank, e.target.value);
               }}
-              className="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-2xs"
+              className={`${field.input} cursor-pointer`}
             >
-              <option value="ALL">All Disciplines (General Student Trend)</option>
+              <option value="ALL">All disciplines</option>
               {ALL_PROGRAMS.map((prog) => (
-                <option key={prog} value={prog}>
-                  {prog}
-                </option>
+                <option key={prog} value={prog}>{prog}</option>
               ))}
             </select>
-            <p className="text-xs text-slate-500 mt-1">Filter by a single faculty or follow the overall student trend.</p>
+            <p className={field.hint}>Pick one, or keep all to follow overall demand</p>
           </div>
         </div>
-
-        <div>
-          <button 
-            type="submit" 
-            className="w-full py-3 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-semibold text-xs rounded-xl transition-colors shadow-xs min-h-[44px]"
-          >
-            Generate Optimized Sequence
-          </button>
-        </div>
+        <button type="submit" className={`${btn.primary} mt-6 w-full sm:w-auto`}>Build my order</button>
+        {validationError && (
+          <p className={field.error} role="alert">{validationError}</p>
+        )}
       </form>
 
       {priorityLists && (
-        <div className="mt-8 space-y-6">
-          
-          {/* Important Counseling Strategy & Student Interest Banner */}
-          <div className="p-4 sm:p-5 rounded-xl border border-amber-300 bg-amber-50/90 text-amber-950 shadow-2xs animate-fadeIn">
-            <div className="flex items-start gap-3">
-              <div className="space-y-1.5 text-xs sm:text-sm">
-                <h4 className="font-semibold text-amber-900">
-                  Popular choices are not the same as your choices
-                </h4>
-                <p className="leading-relaxed text-amber-900/90">
-                  This recommended sequence is calculated according to <strong>historical student demand trends and closing cutoff ranks</strong> (e.g., Pulchowk leading campus preference; Computer, Electronics, and Civil leading general applicant volume).
-                </p>
-                <div className="p-2.5 rounded-lg bg-amber-100/70 border border-amber-200 font-medium">
-                  <strong>The rule that matters most:</strong>
-                  <p className="mt-1">
-                    The IOE counseling algorithm operates on an <strong>upwards-only auto-upgrade system</strong>. You can only be promoted to a higher-numbered priority choice; you will <strong>NEVER be allowed to downgrade</strong> to a lower preference once a higher seat is granted.
-                  </p>
-                  <p className="mt-1">
-                    <strong>Always prioritize the faculty and campus of your own true passion.</strong> Do not rank Computer or Electronics above Civil or Mechanical just because of popular hype if your heart is set on Civil or Mechanical!
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
+        <section className="mt-10 animate-fadeIn" aria-labelledby="order-heading">
+          <p className="pl-4 border-l-2 border-amber-500 text-sm text-slate-700 leading-relaxed">
+            This order follows past closing ranks and what most students pick, not what suits you. IOE only moves you up your list, never down, so put the program and campus you actually want first, even above a more popular one.
+          </p>
 
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 pb-2 border-b border-slate-200 print:hidden">
+          <div className="mt-8 flex flex-wrap items-end justify-between gap-4 pb-2 border-b-2 border-slate-900">
             <div>
-              <h3 className="text-xs sm:text-sm font-semibold text-slate-800">
-                Recommended Preference Sequence (Rank #{priorityRank})
-              </h3>
-              <p className="text-xs text-slate-500">
-                Discipline: {selectedFaculty === 'ALL' ? 'General Student Trend' : selectedFaculty}
-              </p>
+              <h2 id="order-heading" className={h2}>
+                Suggested order for rank <span className="font-mono">{priorityRank}</span>
+              </h2>
+              <p className="mt-1 text-sm text-slate-500">{selectedFaculty === 'ALL' ? 'All disciplines' : selectedFaculty}</p>
             </div>
-            <button
-              onClick={copyToClipboard}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors shadow-2xs"
-            >
-              {copied ? (
-                <>
-                  <svg className="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"/></svg>
-                  <span>Copied</span>
-                </>
-              ) : (
-                <>
-                  <svg className="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
-                  <span>Copy Sequence</span>
-                </>
-              )}
+            <button type="button" onClick={copyToClipboard} className={`${btn.quiet} -mr-3 print:hidden`} aria-live="polite">
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24" aria-hidden="true">
+                {copied
+                  ? <path strokeLinecap="round" strokeLinejoin="round" d="m5 13 4 4L19 7" />
+                  : <path strokeLinecap="round" strokeLinejoin="round" d="M8 8V5a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-3M5 8h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z" />}
+              </svg>
+              {copied ? 'Copied' : 'Copy the list'}
             </button>
           </div>
 
-          {/* Tier 1: Ambitious / Reach */}
-          <div>
-            <div className="flex items-center gap-2 mb-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-              <h4 className="font-semibold text-xs sm:text-sm text-emerald-800">
-                Tier 1: Ambitious (Reach Choices) — Place at the Very Top
-              </h4>
-            </div>
-            <p className="text-xs text-slate-500 mb-2.5">
-              High-prestige choices whose historical cutoffs are slightly ahead of your rank. If vacant seats emerge in subsequent rounds, the auto-upgrade system promotes you here.
-            </p>
-            <div className="grid gap-2">
-              {priorityLists.ambitious.length ? priorityLists.ambitious.map((o, i) => (
-                <div key={i} className="p-3 rounded-xl border border-slate-200 bg-white flex flex-col sm:flex-row justify-between items-start sm:items-center gap-1.5 text-xs shadow-2xs">
-                  <div>
-                    <div className="flex items-center gap-1.5 flex-wrap">
-                      <span className="font-semibold text-slate-900">
-                        {o.campus === 'Affiliated' ? o.campusName : (CAMPUS_NAMES[o.campus as CampusKey] || o.campusName)}
-                      </span>
-                      <span className={`text-xs px-1.5 py-0.5 rounded font-medium ${
-                        o.fee === 'Regular'
-                          ? 'bg-emerald-100 text-emerald-800 '
-                          : o.fee === 'FullFee'
-                          ? 'bg-amber-100 text-amber-800 '
-                          : 'bg-indigo-100 text-indigo-800 '
-                      }`}>
-                        {o.fee === 'FullFee' ? 'Full Fee' : o.fee === 'Regular' ? 'Regular' : 'Affiliated Private'}
-                      </span>
-                    </div>
-                    <span className="text-slate-500 block mt-0.5">
-                      {o.prog} {o.notes ? `• ${o.notes}` : ''}
-                    </span>
-                  </div>
-                  <span className="font-mono text-xs font-medium text-slate-600 bg-slate-100 px-2 py-0.5 rounded whitespace-nowrap">
-                    Cutoff: ~{o.cutoff}
-                  </span>
-                </div>
-              )) : (
-                <p className="text-xs text-slate-500 p-3 rounded-lg border border-dashed border-slate-200">
-                  No ambitious options identified for this rank bracket.
-                </p>
-              )}
-            </div>
-          </div>
-
-          {/* Tier 2: Realistic / Match */}
-          <div>
-            <div className="flex items-center gap-2 mb-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
-              <h4 className="font-semibold text-xs sm:text-sm text-amber-800">
-                Tier 2: Realistic (Target Matches) — Place in the Middle
-              </h4>
-            </div>
-            <p className="text-xs text-slate-500 mb-2.5">
-              Programs closely matching your rank bracket where historical admission likelihood is very strong.
-            </p>
-            <div className="grid gap-2">
-              {priorityLists.match.length ? priorityLists.match.map((o, i) => (
-                <div key={i} className="p-3 rounded-xl border border-slate-200 bg-white flex flex-col sm:flex-row justify-between items-start sm:items-center gap-1.5 text-xs shadow-2xs">
-                  <div>
-                    <div className="flex items-center gap-1.5 flex-wrap">
-                      <span className="font-semibold text-slate-900">
-                        {o.campus === 'Affiliated' ? o.campusName : (CAMPUS_NAMES[o.campus as CampusKey] || o.campusName)}
-                      </span>
-                      <span className={`text-xs px-1.5 py-0.5 rounded font-medium ${
-                        o.fee === 'Regular'
-                          ? 'bg-emerald-100 text-emerald-800 '
-                          : o.fee === 'FullFee'
-                          ? 'bg-amber-100 text-amber-800 '
-                          : 'bg-indigo-100 text-indigo-800 '
-                      }`}>
-                        {o.fee === 'FullFee' ? 'Full Fee' : o.fee === 'Regular' ? 'Regular' : 'Affiliated Private'}
-                      </span>
-                    </div>
-                    <span className="text-slate-500 block mt-0.5">
-                      {o.prog} {o.notes ? `• ${o.notes}` : ''}
-                    </span>
-                  </div>
-                  <span className="font-mono text-xs font-medium text-slate-600 bg-slate-100 px-2 py-0.5 rounded whitespace-nowrap">
-                    Cutoff: ~{o.cutoff}
-                  </span>
-                </div>
-              )) : (
-                <p className="text-xs text-slate-500 p-3 rounded-lg border border-dashed border-slate-200">
-                  No match options available.
-                </p>
-              )}
-            </div>
-          </div>
-
-          {/* Tier 3: Safety */}
-          <div>
-            <div className="flex items-center gap-2 mb-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
-              <h4 className="font-semibold text-xs sm:text-sm text-blue-800">
-                Tier 3: Safety Backups — Place at the Bottom
-              </h4>
-            </div>
-            <p className="text-xs text-slate-500 mb-2.5">
-              Reliable safety choices where historical closing ranks are comfortably above your rank, ensuring guaranteed seat enrollment.
-            </p>
-            <div className="grid gap-2">
-              {priorityLists.safety.length ? priorityLists.safety.map((o, i) => (
-                <div key={i} className="p-3 rounded-xl border border-slate-200 bg-white flex flex-col sm:flex-row justify-between items-start sm:items-center gap-1.5 text-xs shadow-2xs">
-                  <div>
-                    <div className="flex items-center gap-1.5 flex-wrap">
-                      <span className="font-semibold text-slate-900">
-                        {o.campus === 'Affiliated' ? o.campusName : (CAMPUS_NAMES[o.campus as CampusKey] || o.campusName)}
-                      </span>
-                      <span className={`text-xs px-1.5 py-0.5 rounded font-medium ${
-                        o.fee === 'Regular'
-                          ? 'bg-emerald-100 text-emerald-800 '
-                          : o.fee === 'FullFee'
-                          ? 'bg-amber-100 text-amber-800 '
-                          : 'bg-indigo-100 text-indigo-800 '
-                      }`}>
-                        {o.fee === 'FullFee' ? 'Full Fee' : o.fee === 'Regular' ? 'Regular' : 'Affiliated Private'}
-                      </span>
-                    </div>
-                    <span className="text-slate-500 block mt-0.5">
-                      {o.prog} {o.notes ? `• ${o.notes}` : ''}
-                    </span>
-                  </div>
-                  <span className="font-mono text-xs font-medium text-slate-600 bg-slate-100 px-2 py-0.5 rounded whitespace-nowrap">
-                    Cutoff: ~{o.cutoff}
-                  </span>
-                </div>
-              )) : (
-                <p className="text-xs text-slate-500 p-3 rounded-lg border border-dashed border-slate-200">
-                  No safety choices generated.
-                </p>
-              )}
-            </div>
-          </div>
-
-        </div>
+          {TIERS.map((t, ti) => {
+            const list = priorityLists[t.key];
+            // Numbering runs across the tiers, like the rows of the real form
+            const offset = TIERS.slice(0, ti).reduce((n, x) => n + priorityLists[x.key].length, 0);
+            return (
+              <div key={t.key} className="mt-8">
+                <h3 className="text-[15px] font-medium text-slate-900">{t.title}</h3>
+                <p className="mt-1 text-sm text-slate-500">{t.hint}</p>
+                {list.length ? (
+                  <ol className="mt-3 border-t border-slate-200">
+                    {list.map((o, i) => {
+                      return (
+                        <li key={`${o.campusName}-${o.prog}-${o.fee}`} className="py-3 border-b border-slate-200 grid grid-cols-[32px_minmax(0,1fr)_auto] gap-x-4 items-baseline">
+                          <span className="font-mono text-sm text-slate-400">{String(offset + i + 1).padStart(2, '0')}</span>
+                          <span className="min-w-0">
+                            <span className="block text-[15px] text-slate-900">{campusLabel(o)}</span>
+                            <span className="block text-sm text-slate-500">
+                              {o.prog}
+                              <span className="mx-2 text-slate-300">·</span>
+                              {feeLabel(o)}
+                              {o.notes && <><span className="mx-2 text-slate-300">·</span>{o.notes}</>}
+                            </span>
+                          </span>
+                          <span className="text-sm" title="Past closing rank">
+                            <Cutoff value={o.cutoff} />
+                          </span>
+                        </li>
+                      );
+                    })}
+                  </ol>
+                ) : (
+                  <p className="mt-3 text-sm text-slate-500">Nothing fits here for this rank.</p>
+                )}
+              </div>
+            );
+          })}
+        </section>
       )}
 
-      {/* Internal Sitelinks */}
       <RelatedTools onNavigate={onNavigateTab} items={[['financials', 'Fees and living costs'], ['checklist', 'Admission checklist']]} />
 
-      <InfoDisclaimer 
-        isDark={isDark}
-        title="Priority Order Principle & Counseling Strategy" 
-        text="In IOE counseling, the auto-upgrade system only promotes you upwards (towards higher priority numbers). You cannot choose a lower priority seat if you are already offered a higher one. Never place a faculty you dislike above one you genuinely want to study, regardless of cutoff rankings." 
+      <InfoDisclaimer
+        title="How the order is built"
+        text="Constituent options are sorted by their first-round closing ranks for the open quota; affiliated colleges use their usual rank ranges. Cutoffs move every year, so treat this as a starting point for your own form, not a promise of a seat."
       />
-
     </div>
   );
 }

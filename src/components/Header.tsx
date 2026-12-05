@@ -157,7 +157,7 @@ export default function Header({
               handleSelectTab('predictor');
             }}
             aria-label="IOE Admission Hub homepage"
-            className="flex items-center gap-2.5 min-w-0 shrink-0 rounded-md"
+            className="flex items-center gap-2 min-w-0 shrink-0 rounded-md"
           >
             <img
               src="/ioe-logo.webp"
@@ -171,7 +171,7 @@ export default function Header({
                 (e.currentTarget as HTMLImageElement).src = "/ioe-logo.png";
               }}
             />
-            <span className="text-[15px] font-semibold text-slate-900 truncate">IOE Admission Hub</span>
+            <span className="text-[15px] font-medium text-slate-900 truncate">IOE Admission Hub</span>
             <span className="text-xs text-slate-500 hidden md:inline font-mono">2083/084</span>
           </a>
 
@@ -272,14 +272,14 @@ export default function Header({
             className="fixed top-0 right-0 h-full w-full max-w-sm bg-white border-l border-slate-200 z-50 flex flex-col overflow-y-auto"
           >
             <div className="sticky top-0 z-10 h-14 px-4 border-b border-slate-200 bg-white flex items-center justify-between">
-              <span className="text-[15px] font-semibold text-slate-900">Menu</span>
+              <span className="text-[15px] font-medium text-slate-900">Menu</span>
               <button
                 type="button"
                 onClick={() => setMenuOpen(false)}
                 aria-label="Close menu"
                 className="h-9 w-9 inline-flex items-center justify-center rounded-md text-slate-500 hover:text-slate-900 hover:bg-slate-50 transition-colors"
               >
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24" aria-hidden="true">
+                <svg className="w-[18px] h-[18px]" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
                 </svg>
               </button>

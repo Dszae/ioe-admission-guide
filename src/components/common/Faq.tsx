@@ -15,7 +15,7 @@ export interface FaqProps {
 export default function Faq({ id = 'faq-heading', title, items }: FaqProps) {
   return (
     <section className="mt-16 print:hidden" aria-labelledby={id}>
-      <h2 id={id} className="text-lg font-semibold text-slate-900 mb-4">{title}</h2>
+      <h2 id={id} className="text-lg font-medium text-slate-900 mb-4">{title}</h2>
       <div className="border-t border-slate-200">
         {items.map((item) => (
           <details key={item.q} className="group border-b border-slate-200">

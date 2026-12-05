@@ -15,10 +15,10 @@ export default function RelatedTools({ items, onNavigate }: RelatedToolsProps) {
           key={id}
           href={`/${id}/`}
           onClick={(e) => { e.preventDefault(); onNavigate(id); }}
-          className="group inline-flex items-center gap-1 font-medium text-slate-700 hover:text-blue-700 transition-colors"
+          className="group inline-flex items-center gap-1 font-medium text-slate-700 hover:text-ink transition-colors"
         >
           {label}
-          <span aria-hidden="true" className="text-slate-400 group-hover:text-blue-700 transition-colors">→</span>
+          <span aria-hidden="true" className="text-slate-400 group-hover:text-ink transition-colors">→</span>
         </a>
       ))}
     </nav>
