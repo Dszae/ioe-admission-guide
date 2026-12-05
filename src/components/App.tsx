@@ -234,9 +234,7 @@ export default function App({ initialTab = 'predictor', isHomepage = false }: Ap
                 ['GitHub', 'https://github.com/Dszae', 'noopener noreferrer me'],
                 ['LinkedIn', 'https://www.linkedin.com/in/dipeshsapkota7/', 'noopener noreferrer me'],
                 ['Instagram', 'https://instagram.com/dsz.ae', 'noopener noreferrer me'],
-                ['X', 'https://x.com/Dszae', 'noopener noreferrer me'],
-                ['Wikidata', 'https://www.wikidata.org/wiki/Q141595522', 'noopener noreferrer me'],
-                ['ORCID', 'https://orcid.org/0009-0001-7595-5114', 'noopener noreferrer me']
+                ['X', 'https://x.com/Dszae', 'noopener noreferrer me']
               ] as const).map(([label, href, rel]) => (
                 <li key={label}>
                   <a href={href} target="_blank" rel={rel} className="font-medium text-slate-700 hover:text-ink transition-colors">{label}</a>

@@ -34,9 +34,7 @@ const PROFILES: [string, string, string][] = [
   ['Website', 'https://www.dipeshsapkota7.com.np/', 'noopener noreferrer home author'],
   ['GitHub', 'https://github.com/Dszae', 'noopener noreferrer me'],
   ['LinkedIn', 'https://www.linkedin.com/in/dipeshsapkota7/', 'noopener noreferrer me'],
-  ['Instagram', 'https://instagram.com/dsz.ae', 'noopener noreferrer me'],
-  ['Wikidata', 'https://www.wikidata.org/wiki/Q141595522', 'noopener noreferrer me'],
-  ['ORCID', 'https://orcid.org/0009-0001-7595-5114', 'noopener noreferrer me']
+  ['Instagram', 'https://instagram.com/dsz.ae', 'noopener noreferrer me']
 ];
 
 function PortalList({ title, portals }: { title: string; portals: typeof OFFICIAL_PORTALS }) {

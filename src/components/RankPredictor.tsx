@@ -292,10 +292,6 @@ export default function RankPredictor({ onNavigateTab, isHomepage = false }: Ran
           <>
             By{' '}
             <a href="https://www.dipeshsapkota7.com.np/" target="_blank" rel="noopener noreferrer author" className="font-medium text-slate-700 hover:text-ink transition-colors">Dipesh Sapkota</a>
-            <span className="mx-2 text-slate-300">·</span>
-            <a href="https://www.wikidata.org/wiki/Q141595522" target="_blank" rel="noopener noreferrer me" className="hover:text-ink transition-colors">Wikidata</a>
-            <span className="mx-2 text-slate-300">·</span>
-            <a href="https://orcid.org/0009-0001-7595-5114" target="_blank" rel="noopener noreferrer me" className="hover:text-ink transition-colors">ORCID</a>
           </>
         }
       >
