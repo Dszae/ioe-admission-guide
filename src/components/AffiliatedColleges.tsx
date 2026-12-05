@@ -55,7 +55,7 @@ export default function AffiliatedColleges(_props: AffiliatedCollegesProps) {
               <p className="mt-1 text-[15px] font-mono text-slate-900">{col.fee}</p>
             </div>
             <div>
-              <p className="text-sm text-slate-500">Usual rank range</p>
+              <p className="text-sm text-slate-500">Rough rank guide (unofficial)</p>
               <p className="mt-1 text-[15px] font-mono text-slate-900">{col.cutoff}</p>
             </div>
           </li>
@@ -67,7 +67,7 @@ export default function AffiliatedColleges(_props: AffiliatedCollegesProps) {
 
       <InfoDisclaimer
         title="How affiliated admissions work"
-        text="Affiliated private colleges run their own admissions after the IOE CBT results are published. Fees, installments and scholarships (including the mandatory 10% quota scholarships) follow IOE guidelines for affiliated colleges. Check the details with each college."
+        text="Affiliated private colleges run their own admissions after the IOE CBT results are published. Fees, installments and scholarships (including the mandatory 10% quota scholarships) follow IOE guidelines for affiliated colleges. Check the details with each college. The rank guides are rough estimates, not closing ranks: these colleges do not publish official cutoffs, so ask the college what rank they admitted last year."
       />
     </div>
   );

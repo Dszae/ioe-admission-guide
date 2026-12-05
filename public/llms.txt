@@ -41,5 +41,5 @@ IOE Admission Hub assists high school graduates (+2 / A-Level / Diploma in Engin
 
 ## Official Data Provenance & Disclaimers
 - Seat matrices, official syllabi, and fee tables reflect IOE B.E./B.Arch. Information Booklet 2083 (`ioe.tu.edu.np/downloads`) and `admission.ioe.edu.np`.
-- First-list and final-list closing ranks are compiled from official 2083 BS admission lists published by Pulchowk (1st–7th), Thapathali (1st–11th), WRC (1st–10th), ERC (1st–15th), and ChEC (1st–6th), with WRC Automobile (suspended in 2083) using a preserved historical benchmark.
+- First-list and final-list closing ranks are compiled from official 2083 BS admission lists published by Pulchowk (1st–7th), Thapathali (1st–11th), WRC (1st–10th), ERC (1st–6th and 9th–15th; its 7th and 8th lists were not published online), and ChEC (1st–6th). WRC did not run Automobile Engineering in 2083.
 - Statistical estimations are guidance tools and do not guarantee admission. Official admissions are governed exclusively by IOE TU merit rank allocations.

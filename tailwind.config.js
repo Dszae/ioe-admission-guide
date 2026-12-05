@@ -9,7 +9,7 @@ export default {
     extend: {
       fontFamily: {
         sans: ['"IBM Plex Sans"', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
-        mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
+        mono: ['"IBM Plex Sans"', 'system-ui', 'sans-serif'],
       },
       colors: {
         // IOE ink blue: the one accent. Primary action, selection and the cutoff line.

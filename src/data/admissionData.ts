@@ -168,7 +168,7 @@ export const ALL_PROGRAMS: string[] = [
 
 // First Admission List closing ranks:
 // - Pulchowk, Thapathali, WRC, ERC, ChEC: verified from official 2083 BS First/Revised-First Admission List PDFs
-// - WRC Automobile (suspended in 2083): preserved historical archive baseline
+// - WRC Automobile is absent: WRC postponed the program for 2083 (too few full-fee applicants)
 export const CUTOFFS: CutoffsData = {
   Pulchowk: {
     "Civil Engineering": { Regular: { Open: 340, Janajati: 810, Female_FmQ: 616, Female_RsQ: 1580 }, FullFee: { Open: 786, Female_FmQ: 1063 } },
@@ -195,7 +195,6 @@ export const CUTOFFS: CutoffsData = {
     "Electronics, Communication and Information Engineering": { Regular: { Open: 398, Janajati: 829, Female_RsQ: 1679 }, FullFee: { Open: 1938 } },
     "Electrical Engineering": { Regular: { Open: 442, Janajati: 2761, Female_FmQ: 1058, Female_RsQ: 1562 }, FullFee: { Open: 2570 } },
     "Mechanical Engineering": { Regular: { Open: 670, Janajati: 2400, Female_FmQ: 867, Female_RsQ: 2607 }, FullFee: { Open: 2742 } },
-    "Automobile Engineering": { Regular: { Open: 1200, Janajati: 1400, Female_FmQ: 1800, Female_RsQ: 1750 }, FullFee: { Open: 4100, Janajati: 4600, Female_FmQ: 4800, Female_RsQ: 4700 } },
     "Geomatics Engineering": { Regular: { Open: 1487, Female_RsQ: 3822 }, FullFee: { Open: 4611 } }
   },
   ERC: {
@@ -212,7 +211,9 @@ export const CUTOFFS: CutoffsData = {
   }
 };
 
-// Verified 2083 BS Final/Latest Published Admission List closing ranks (Pulchowk 1st-7th, Thapathali 1st-11th, WRC 1st-10th, ERC 1st-15th, ChEC 1st-6th)
+// Verified 2083 BS Final/Latest Published Admission List closing ranks (Pulchowk 1st-7th, Thapathali 1st-11th, WRC 1st-10th,
+// ERC 1st-6th and 9th-15th, ChEC 1st-6th). ERC's 7th and 8th lists were not published online, so ERC values may sit slightly low.
+// Re-checked against every list on 2026-12-05.
 export const FINAL_CUTOFFS_2083: Partial<Record<CampusKey, ProgramCutoffMap>> = {
   Pulchowk: {
     "Civil Engineering": { Regular: { Open: 358, Janajati: 810, Female_FmQ: 616, Female_RsQ: 1580 }, FullFee: { Open: 1060, Female_FmQ: 1063 } },
@@ -246,8 +247,8 @@ export const FINAL_CUTOFFS_2083: Partial<Record<CampusKey, ProgramCutoffMap>> = 
     "Computer Engineering": { Regular: { Open: 940, Janajati: 1701, Female_FmQ: 1354 }, FullFee: { Open: 6916, Female_FmQ: 3823 } },
     "Electronics, Communication and Information Engineering": { Regular: { Open: 4192, Janajati: 1701, Female_FmQ: 1671 }, FullFee: { Open: 6461, Female_FmQ: 6259 } },
     "Electrical Engineering": { Regular: { Open: 1004, Janajati: 4574, Female_FmQ: 1137 }, FullFee: { Open: 6264 } },
-    "Mechanical Engineering": { Regular: { Open: 2558, Janajati: 2400 }, FullFee: { Open: 6925, Female_FmQ: 6856 } },
-    "Agricultural Engineering": { Regular: { Open: 5512 }, FullFee: { Open: 7103 } },
+    "Mechanical Engineering": { Regular: { Open: 2558, Janajati: 2400, Female_FmQ: 1971 }, FullFee: { Open: 7048, Female_FmQ: 6856 } },
+    "Agricultural Engineering": { Regular: { Open: 6348 }, FullFee: { Open: 7103 } },
     "Architecture": { Regular: { Open: 5566 }, FullFee: { Open: 7160 } }
   },
   ChEC: {

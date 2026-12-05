@@ -23,6 +23,10 @@ dist-ssr
 # Astro & local working directories
 .astro/
 docs/tcioe-admission-lists-2083/
+docs/pulchowk-admission-lists-2083/
+docs/erc-admission-lists-2083/
+docs/chec-admission-lists-2083/
+docs/wrc-admission-lists-2083/
 .claude/
 deploy-prompt.md
 

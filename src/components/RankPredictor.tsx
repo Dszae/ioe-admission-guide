@@ -443,7 +443,7 @@ export default function RankPredictor({ onNavigateTab, isHomepage = false }: Ran
 
         <InfoDisclaimer
           title="About these numbers"
-          text="Pulchowk (1st–7th lists), Thapathali (1st–11th lists), WRC (1st–10th lists), ERC (1st–15th lists) and ChEC (1st–6th lists) use closing ranks from the official 2083 BS admission lists; WRC Automobile (suspended in 2083) uses a preserved historical benchmark. Closing ranks can shift every year depending on exam difficulty, applicants and seat withdrawals."
+          text="Pulchowk (1st–7th lists), Thapathali (1st–11th lists), WRC (1st–10th lists), ERC (1st–6th and 9th–15th lists) and ChEC (1st–6th lists) use closing ranks from the official 2083 BS admission lists. ERC did not publish its 7th and 8th lists online. WRC did not run Automobile Engineering in 2083, so it is not listed. Closing ranks can shift every year depending on exam difficulty, applicants and seat withdrawals."
         />
       </div>
 

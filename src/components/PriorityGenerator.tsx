@@ -347,7 +347,7 @@ export default function PriorityGenerator({ onNavigateTab }: PriorityGeneratorPr
 
       <InfoDisclaimer
         title="How the order is built"
-        text="Constituent options are sorted by their first-round closing ranks for the open quota; affiliated colleges use their usual rank ranges. Cutoffs move every year, so treat this as a starting point for your own form, not a promise of a seat."
+        text="Constituent options are sorted by their first-round closing ranks for the open quota; affiliated colleges use rough unofficial estimates, since they do not publish closing ranks. Cutoffs move every year, so treat this as a starting point for your own form, not a promise of a seat."
       />
     </div>
   );
