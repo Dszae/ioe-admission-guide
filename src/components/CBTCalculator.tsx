@@ -6,6 +6,7 @@ import {
   validateDetailedCbtQuestions 
 } from '../utils/calculations';
 import InfoDisclaimer from './common/InfoDisclaimer';
+import RelatedTools from './common/RelatedTools';
 import type { TabId } from './App';
 import type { DetailedCbtScoreResult } from '../types';
 
@@ -129,24 +130,20 @@ export default function CBTCalculator({ isDark = false, onSendToEstimator, onNav
   return (
     <div className="animate-fadeIn">
       
-      <div className="mb-6">
-        <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white print:text-black tracking-tight">
-          CBT Negative Marking Calculator
-        </h1>
-        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
-          Calculate your exact net score for the 140-mark IOE Computer-Based Test taking into account the official 10% negative marking penalty.
-        </p>
-      </div>
+      <header className="mb-10 max-w-3xl">
+        <h1 className="text-3xl sm:text-4xl font-semibold text-slate-900 leading-tight tracking-[-0.01em] print:text-black">CBT negative marking calculator</h1>
+        <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">Work out your net score on the 140-mark IOE computer-based test after the 10% negative marking.</p>
+      </header>
 
       {/* Mode Switch */}
-      <div className="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-700 border border-slate-200 dark:border-slate-500 mb-6" role="group" aria-label="Calculator Mode">
+      <div className="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200 mb-6" role="group" aria-label="Calculator Mode">
         <button
           type="button"
           onClick={() => handleModeSwitch('quick')}
-          className={`px-3.5 py-1.5 text-xs font-semibold rounded-lg transition-all ${
+          className={`px-3.5 py-1.5 text-xs font-semibold rounded-lg transition-colors ${
             mode === 'quick'
-              ? 'bg-white dark:bg-slate-500 text-slate-900 dark:text-white shadow-xs'
-              : 'text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white'
+              ? 'bg-white text-slate-900 shadow-xs'
+              : 'text-slate-700 hover:text-slate-900 '
           }`}
         >
           Quick Marks Mode
@@ -154,10 +151,10 @@ export default function CBTCalculator({ isDark = false, onSendToEstimator, onNav
         <button
           type="button"
           onClick={() => handleModeSwitch('detailed')}
-          className={`px-3.5 py-1.5 text-xs font-semibold rounded-lg transition-all ${
+          className={`px-3.5 py-1.5 text-xs font-semibold rounded-lg transition-colors ${
             mode === 'detailed'
-              ? 'bg-white dark:bg-slate-500 text-slate-900 dark:text-white shadow-xs'
-              : 'text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white'
+              ? 'bg-white text-slate-900 shadow-xs'
+              : 'text-slate-700 hover:text-slate-900 '
           }`}
         >
           1-Mark & 2-Mark Breakdown
@@ -166,12 +163,12 @@ export default function CBTCalculator({ isDark = false, onSendToEstimator, onNav
 
       {/* Validation Error Alert */}
       {validationError && (
-        <div className="mb-6 p-4 rounded-xl border border-rose-300 dark:border-rose-700 bg-rose-50 dark:bg-rose-950/40 text-rose-800 dark:text-rose-200 text-xs sm:text-sm flex items-start gap-3 shadow-2xs animate-fadeIn" role="alert">
-          <svg className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <div className="mb-6 p-4 rounded-xl border border-rose-300 bg-rose-50 text-rose-800 text-xs sm:text-sm flex items-start gap-3 shadow-2xs animate-fadeIn" role="alert">
+          <svg className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
           </svg>
           <div>
-            <strong className="font-bold block text-sm mb-0.5">Calculation Validation Error</strong>
+            <strong className="font-semibold block text-sm mb-0.5">Calculation Validation Error</strong>
             <span>{validationError}</span>
           </div>
         </div>
@@ -181,7 +178,7 @@ export default function CBTCalculator({ isDark = false, onSendToEstimator, onNav
       {mode === 'quick' && (
         <form onSubmit={handleQuickCalc} className="grid sm:grid-cols-2 gap-4 sm:gap-5 print:hidden">
           <div>
-            <label htmlFor="quick-correct" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+            <label htmlFor="quick-correct" className="block text-xs font-semibold text-slate-700 mb-1.5">
               Positive Marks Scored (Max 140) <span className="text-rose-500">*</span>
             </label>
             <input
@@ -198,12 +195,12 @@ export default function CBTCalculator({ isDark = false, onSendToEstimator, onNav
                 if (validationError) setValidationError(null);
               }}
               required
-              className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-mono text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-2xs"
+              className="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 font-mono text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-2xs"
             />
           </div>
 
           <div>
-            <label htmlFor="quick-wrong" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+            <label htmlFor="quick-wrong" className="block text-xs font-semibold text-slate-700 mb-1.5">
               Incorrect Question Marks (Penalty Base) <span className="text-rose-500">*</span>
             </label>
             <input
@@ -220,21 +217,21 @@ export default function CBTCalculator({ isDark = false, onSendToEstimator, onNav
                 if (validationError) setValidationError(null);
               }}
               required
-              className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-mono text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-2xs"
+              className="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 font-mono text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-2xs"
             />
-            <p className="text-[11px] text-slate-500 mt-1">Official 10% penalty (-0.1 per mark) subtracted from raw score.</p>
+            <p className="text-xs text-slate-500 mt-1">Official 10% penalty (-0.1 per mark) subtracted from raw score.</p>
           </div>
 
           {/* Quick status bar */}
           {(quickForm.correct !== '' || quickForm.wrong !== '') && (
             <div className={`sm:col-span-2 px-3.5 py-2 rounded-lg text-xs font-medium flex items-center justify-between border ${
               isQuickOverflow 
-                ? 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 text-rose-700 dark:text-rose-300' 
-                : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'
+                ? 'bg-rose-50 border-rose-300 text-rose-700 ' 
+                : 'bg-slate-50 border-slate-200 text-slate-600 '
             }`}>
               <span>
                 Total Attempted Marks: <strong>{quickTotalAttempted} / 140</strong>
-                {isQuickOverflow && ' (⚠️ Exceeds exam full marks of 140!)'}
+                {isQuickOverflow && ' (over the 140 full marks)'}
               </span>
               <span>
                 Unattempted: <strong>{isQuickOverflow ? 0 : Math.max(0, 140 - quickTotalAttempted)} marks</strong>
@@ -245,7 +242,7 @@ export default function CBTCalculator({ isDark = false, onSendToEstimator, onNav
           <div className="sm:col-span-2">
             <button
               type="submit"
-              className="w-full py-3 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-semibold text-xs rounded-xl transition-all shadow-xs min-h-[44px]"
+              className="w-full py-3 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-semibold text-xs rounded-xl transition-colors shadow-xs min-h-[44px]"
             >
               Calculate Net Score
             </button>
@@ -256,22 +253,22 @@ export default function CBTCalculator({ isDark = false, onSendToEstimator, onNav
       {/* Detailed Calculator Form */}
       {mode === 'detailed' && (
         <form onSubmit={handleDetailedCalc} className="grid sm:grid-cols-2 gap-4 sm:gap-5 print:hidden">
-          <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/40">
+          <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
             <div className="flex items-center justify-between mb-3">
-              <h3 className="text-xs font-semibold text-blue-700 dark:text-blue-400">
+              <h3 className="text-xs font-semibold text-blue-700">
                 Section A: 1-Mark Questions (MCQ)
               </h3>
-              <span className={`text-[11px] font-mono px-2 py-0.5 rounded ${
+              <span className={`text-xs font-mono px-2 py-0.5 rounded ${
                 sec1Total > 60 
-                  ? 'bg-rose-100 text-rose-800 font-bold' 
-                  : 'bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
+                  ? 'bg-rose-100 text-rose-800 font-semibold' 
+                  : 'bg-slate-200 text-slate-700 '
               }`}>
                 {sec1Total} / 60 Qs
               </span>
             </div>
             <div className="space-y-3">
               <div>
-                <label htmlFor="detail-c1" className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                <label htmlFor="detail-c1" className="block text-xs font-medium text-slate-700 mb-1">
                   Correct 1-Mark Answers (Max 60)
                 </label>
                 <input
@@ -286,11 +283,11 @@ export default function CBTCalculator({ isDark = false, onSendToEstimator, onNav
                     setDetailedForm({ ...detailedForm, correct1: e.target.value });
                     if (validationError) setValidationError(null);
                   }}
-                  className="w-full px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-mono text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3.5 py-2 rounded-lg border border-slate-300 bg-white text-slate-900 font-mono text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
               </div>
               <div>
-                <label htmlFor="detail-w1" className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                <label htmlFor="detail-w1" className="block text-xs font-medium text-slate-700 mb-1">
                   Incorrect 1-Mark Answers (-0.1 penalty each)
                 </label>
                 <input
@@ -305,28 +302,28 @@ export default function CBTCalculator({ isDark = false, onSendToEstimator, onNav
                     setDetailedForm({ ...detailedForm, wrong1: e.target.value });
                     if (validationError) setValidationError(null);
                   }}
-                  className="w-full px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-mono text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3.5 py-2 rounded-lg border border-slate-300 bg-white text-slate-900 font-mono text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
               </div>
             </div>
           </div>
 
-          <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/40">
+          <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
             <div className="flex items-center justify-between mb-3">
-              <h3 className="text-xs font-semibold text-blue-700 dark:text-blue-400">
+              <h3 className="text-xs font-semibold text-blue-700">
                 Section B: 2-Mark Questions (MCQ)
               </h3>
-              <span className={`text-[11px] font-mono px-2 py-0.5 rounded ${
+              <span className={`text-xs font-mono px-2 py-0.5 rounded ${
                 sec2Total > 40 
-                  ? 'bg-rose-100 text-rose-800 font-bold' 
-                  : 'bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
+                  ? 'bg-rose-100 text-rose-800 font-semibold' 
+                  : 'bg-slate-200 text-slate-700 '
               }`}>
                 {sec2Total} / 40 Qs
               </span>
             </div>
             <div className="space-y-3">
               <div>
-                <label htmlFor="detail-c2" className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                <label htmlFor="detail-c2" className="block text-xs font-medium text-slate-700 mb-1">
                   Correct 2-Mark Answers (Max 40)
                 </label>
                 <input
@@ -341,11 +338,11 @@ export default function CBTCalculator({ isDark = false, onSendToEstimator, onNav
                     setDetailedForm({ ...detailedForm, correct2: e.target.value });
                     if (validationError) setValidationError(null);
                   }}
-                  className="w-full px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-mono text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3.5 py-2 rounded-lg border border-slate-300 bg-white text-slate-900 font-mono text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
               </div>
               <div>
-                <label htmlFor="detail-w2" className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                <label htmlFor="detail-w2" className="block text-xs font-medium text-slate-700 mb-1">
                   Incorrect 2-Mark Answers (-0.2 penalty each)
                 </label>
                 <input
@@ -360,17 +357,17 @@ export default function CBTCalculator({ isDark = false, onSendToEstimator, onNav
                     setDetailedForm({ ...detailedForm, wrong2: e.target.value });
                     if (validationError) setValidationError(null);
                   }}
-                  className="w-full px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-mono text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3.5 py-2 rounded-lg border border-slate-300 bg-white text-slate-900 font-mono text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
               </div>
             </div>
           </div>
 
           {/* Detailed status summary */}
-          <div className="sm:col-span-2 px-3.5 py-2 rounded-lg text-xs font-medium flex items-center justify-between border bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">
+          <div className="sm:col-span-2 px-3.5 py-2 rounded-lg text-xs font-medium flex items-center justify-between border bg-slate-50 border-slate-200 text-slate-600">
             <span>
               Total Attempted: <strong>{totalQuestions} / 100 Questions</strong>
-              {totalQuestions > 100 && ' (⚠️ Exceeds total 100 questions!)'}
+              {totalQuestions > 100 && ' (over the 100 questions)'}
             </span>
             <span>
               Unattempted: <strong>{Math.max(0, 100 - totalQuestions)} Questions</strong>
@@ -380,7 +377,7 @@ export default function CBTCalculator({ isDark = false, onSendToEstimator, onNav
           <div className="sm:col-span-2">
             <button
               type="submit"
-              className="w-full py-3 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-semibold text-xs rounded-xl transition-all shadow-xs min-h-[44px]"
+              className="w-full py-3 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-semibold text-xs rounded-xl transition-colors shadow-xs min-h-[44px]"
             >
               Calculate Detailed CBT Score
             </button>
@@ -395,64 +392,64 @@ export default function CBTCalculator({ isDark = false, onSendToEstimator, onNav
           const scoreValue = mode === 'quick' ? (res as QuickResult).net : (res as DetailedCbtScoreResult).totalNet;
           const penaltyValue = mode === 'quick' ? (res as QuickResult).penalty : (res as DetailedCbtScoreResult).totalPenalty;
           return (
-            <div className="mt-6 p-5 sm:p-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800 text-center animate-fadeIn shadow-2xs">
-              <span className="text-xs font-medium text-slate-500 dark:text-slate-400 block mb-1">
+            <div className="mt-6 p-5 sm:p-6 rounded-xl border border-slate-200 bg-slate-50 text-center animate-fadeIn shadow-2xs">
+              <span className="text-xs font-medium text-slate-500 block mb-1">
                 Your Calculated Net Score
               </span>
-              <div className="text-3xl sm:text-5xl font-mono font-bold text-slate-900 dark:text-white my-1">
+              <div className="text-3xl sm:text-5xl font-mono font-semibold text-slate-900 my-1">
                 {scoreValue} <span className="text-lg text-slate-400 font-normal">/ 140</span>
               </div>
               
-              <div className="flex justify-center items-center gap-3 text-xs font-medium text-slate-600 dark:text-slate-400 my-3 flex-wrap">
-                <span>Penalty Deducted: <strong className="text-rose-600 dark:text-rose-400">-{penaltyValue}</strong></span>
+              <div className="flex justify-center items-center gap-3 text-xs font-medium text-slate-600 my-3 flex-wrap">
+                <span>Penalty Deducted: <strong className="text-rose-600">-{penaltyValue}</strong></span>
                 <span>•</span>
                 <span>Score: <strong>{res.percentage}%</strong></span>
                 <span>•</span>
                 <span>
                   Eligibility (Pass 56):{' '}
-                  <strong className={res.isQualified ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-700 dark:text-rose-400'}>
+                  <strong className={res.isQualified ? 'text-emerald-700 ' : 'text-rose-700 '}>
                     {res.isQualified ? 'Qualified (Eligible for Merit List)' : 'Below 40% Pass Mark'}
                   </strong>
                 </span>
               </div>
 
               {/* Detailed Breakdown Grid */}
-              <div className="mt-4 pt-3.5 border-t border-slate-200 dark:border-slate-700 grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs">
+              <div className="mt-4 pt-3.5 border-t border-slate-200 grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs">
                 {mode === 'quick' ? (
                   <>
-                    <div className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
-                      <span className="text-[11px] text-slate-500 block">Correct Marks</span>
-                      <strong className="text-emerald-600 dark:text-emerald-400 font-mono text-sm">+{quickForm.correct}</strong>
+                    <div className="p-2 rounded-lg bg-white border border-slate-200">
+                      <span className="text-xs text-slate-500 block">Correct Marks</span>
+                      <strong className="text-emerald-600 font-mono text-sm">+{quickForm.correct}</strong>
                     </div>
-                    <div className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
-                      <span className="text-[11px] text-slate-500 block">Incorrect Marks</span>
-                      <strong className="text-rose-600 dark:text-rose-400 font-mono text-sm">{quickForm.wrong}</strong>
+                    <div className="p-2 rounded-lg bg-white border border-slate-200">
+                      <span className="text-xs text-slate-500 block">Incorrect Marks</span>
+                      <strong className="text-rose-600 font-mono text-sm">{quickForm.wrong}</strong>
                     </div>
-                    <div className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
-                      <span className="text-[11px] text-slate-500 block">Total Attempted</span>
-                      <strong className="text-slate-800 dark:text-slate-200 font-mono text-sm">{(res as QuickResult).attempted} / 140</strong>
+                    <div className="p-2 rounded-lg bg-white border border-slate-200">
+                      <span className="text-xs text-slate-500 block">Total Attempted</span>
+                      <strong className="text-slate-800 font-mono text-sm">{(res as QuickResult).attempted} / 140</strong>
                     </div>
-                    <div className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
-                      <span className="text-[11px] text-slate-500 block">Unattempted</span>
+                    <div className="p-2 rounded-lg bg-white border border-slate-200">
+                      <span className="text-xs text-slate-500 block">Unattempted</span>
                       <strong className="text-slate-500 font-mono text-sm">{(res as QuickResult).unattempted} marks</strong>
                     </div>
                   </>
                 ) : (
                   <>
-                    <div className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
-                      <span className="text-[11px] text-slate-500 block">Section A Net (1-M)</span>
-                      <strong className="text-blue-600 dark:text-blue-400 font-mono text-sm">{(res as DetailedCbtScoreResult).score1} / 60</strong>
+                    <div className="p-2 rounded-lg bg-white border border-slate-200">
+                      <span className="text-xs text-slate-500 block">Section A Net (1-M)</span>
+                      <strong className="text-blue-600 font-mono text-sm">{(res as DetailedCbtScoreResult).score1} / 60</strong>
                     </div>
-                    <div className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
-                      <span className="text-[11px] text-slate-500 block">Section B Net (2-M)</span>
-                      <strong className="text-blue-600 dark:text-blue-400 font-mono text-sm">{(res as DetailedCbtScoreResult).score2} / 80</strong>
+                    <div className="p-2 rounded-lg bg-white border border-slate-200">
+                      <span className="text-xs text-slate-500 block">Section B Net (2-M)</span>
+                      <strong className="text-blue-600 font-mono text-sm">{(res as DetailedCbtScoreResult).score2} / 80</strong>
                     </div>
-                    <div className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
-                      <span className="text-[11px] text-slate-500 block">Attempted Qs</span>
-                      <strong className="text-slate-800 dark:text-slate-200 font-mono text-sm">{(res as DetailedCbtScoreResult).totalAttempted} / 100</strong>
+                    <div className="p-2 rounded-lg bg-white border border-slate-200">
+                      <span className="text-xs text-slate-500 block">Attempted Qs</span>
+                      <strong className="text-slate-800 font-mono text-sm">{(res as DetailedCbtScoreResult).totalAttempted} / 100</strong>
                     </div>
-                    <div className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
-                      <span className="text-[11px] text-slate-500 block">Unattempted Qs</span>
+                    <div className="p-2 rounded-lg bg-white border border-slate-200">
+                      <span className="text-xs text-slate-500 block">Unattempted Qs</span>
                       <strong className="text-slate-500 font-mono text-sm">{100 - (res as DetailedCbtScoreResult).totalAttempted} Qs</strong>
                     </div>
                   </>
@@ -462,7 +459,7 @@ export default function CBTCalculator({ isDark = false, onSendToEstimator, onNav
               {onSendToEstimator && (
                 <button
                   onClick={() => onSendToEstimator(scoreValue)}
-                  className="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-xs font-medium hover:bg-slate-100 transition-colors shadow-2xs"
+                  className="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-white border border-slate-300 text-slate-800 text-xs font-medium hover:bg-slate-100 transition-colors shadow-2xs"
                 >
                   <span>Pass Score to Rank Curve Estimator</span>
                   <svg className="w-3.5 h-3.5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -476,39 +473,7 @@ export default function CBTCalculator({ isDark = false, onSendToEstimator, onNav
       )}
 
       {/* Internal Sitelinks */}
-      {onNavigateTab && (
-        <div className="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800 print:hidden">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-3">
-            Related Tools
-          </h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <button
-              type="button"
-              onClick={() => onNavigateTab('predictor')}
-              className="p-3 rounded-xl border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-700 hover:bg-slate-50 dark:hover:bg-slate-600 text-left transition-all group shadow-2xs"
-            >
-              <div className="flex items-center justify-between text-xs font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-300">
-                <span>Rank Predictor</span>
-                <svg className="w-3.5 h-3.5 opacity-70 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M9 5l7 7-7 7" />
-                </svg>
-              </div>
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigateTab('estimator')}
-              className="p-3 rounded-xl border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-700 hover:bg-slate-50 dark:hover:bg-slate-600 text-left transition-all group shadow-2xs"
-            >
-              <div className="flex items-center justify-between text-xs font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-300">
-                <span>Score-to-Rank Curve</span>
-                <svg className="w-3.5 h-3.5 opacity-70 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M9 5l7 7-7 7" />
-                </svg>
-              </div>
-            </button>
-          </div>
-        </div>
-      )}
+      <RelatedTools onNavigate={onNavigateTab} items={[['predictor', 'Rank predictor'], ['estimator', 'Score-to-rank curve']]} />
 
       <InfoDisclaimer
         isDark={isDark}
