@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { 
   CUTOFFS, 
+  FINAL_CUTOFFS_2083,
   CAMPUS_NAMES, 
   CAMPUS_DETAILS, 
   CAMPUS_SEATS, 
@@ -37,6 +38,20 @@ describe('Admission Data Integrity', () => {
         (['Regular', 'FullFee'] as const).forEach(feeType => {
           if (feeMap[feeType]) {
             expect(feeMap[feeType]?.Open).toBeGreaterThan(0);
+          }
+        });
+      });
+    });
+  });
+
+  it('verifies 2083 final closing ranks are >= first-list closing ranks', () => {
+    Object.entries(FINAL_CUTOFFS_2083).forEach(([campusName, programMap]) => {
+      Object.entries(programMap).forEach(([programName, feeMap]) => {
+        (['Regular', 'FullFee'] as const).forEach(feeType => {
+          const finalOpen = feeMap[feeType]?.Open;
+          const firstOpen = CUTOFFS[campusName as CampusKey][programName]?.[feeType]?.Open;
+          if (finalOpen !== undefined && firstOpen !== undefined) {
+            expect(finalOpen).toBeGreaterThanOrEqual(firstOpen);
           }
         });
       });

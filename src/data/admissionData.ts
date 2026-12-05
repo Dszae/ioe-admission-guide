@@ -4,6 +4,7 @@ import type {
   CampusDetail, 
   CampusSeat, 
   CutoffsData, 
+  ProgramCutoffMap,
   AffiliatedCollege, 
   FacultyInfo, 
   FinancialPlan, 
@@ -111,11 +112,11 @@ export const CAMPUS_SEATS: Record<CampusKey, CampusSeat[]> = {
   Pulchowk: [
     { program: "Civil Engineering", regular: 108, fullFee: 84, total: 192 },
     { program: "Computer Engineering", regular: 36, fullFee: 60, total: 96 },
-    { program: "Electrical Engineering", regular: 24, fullFee: 48, total: 72 },
-    { program: "Electronics, Communication and Information Engineering", regular: 24, fullFee: 48, total: 72 },
-    { program: "Mechanical Engineering", regular: 24, fullFee: 48, total: 72 },
+    { program: "Electrical Engineering", regular: 36, fullFee: 60, total: 96 },
+    { program: "Electronics, Communication and Information Engineering", regular: 24, fullFee: 24, total: 48 },
+    { program: "Mechanical Engineering", regular: 24, fullFee: 24, total: 48 },
     { program: "Architecture", regular: 24, fullFee: 24, total: 48 },
-    { program: "Aerospace Engineering", regular: 12, fullFee: 12, total: 24 },
+    { program: "Aerospace Engineering", regular: 12, fullFee: 36, total: 48 },
     { program: "Chemical Engineering", regular: 12, fullFee: 36, total: 48 }
   ],
   Thapathali: [
@@ -165,17 +166,19 @@ export const ALL_PROGRAMS: string[] = [
   "Agricultural Engineering"
 ];
 
-// Preserved historical cutoff baseline across constituent campuses
+// First Admission List closing ranks:
+// - Pulchowk, WRC, ERC, ChEC: verified from official 2083 BS First/Revised-First Admission List PDFs
+// - Thapathali & WRC Automobile (suspended in 2083): preserved historical archive baseline
 export const CUTOFFS: CutoffsData = {
   Pulchowk: {
-    "Civil Engineering": { Regular: { Open: 318, Janajati: 412, Female_FmQ: 491, Female_RsQ: 450 }, FullFee: { Open: 787, Janajati: 1150, Female_FmQ: 874, Female_RsQ: 890 } },
-    "Computer Engineering": { Regular: { Open: 27, Janajati: 45, Female_FmQ: 40, Female_RsQ: 38 }, FullFee: { Open: 193, Janajati: 280, Female_FmQ: 389, Female_RsQ: 360 } },
-    "Electronics, Communication and Information Engineering": { Regular: { Open: 84, Janajati: 150, Female_FmQ: 468, Female_RsQ: 420 }, FullFee: { Open: 330, Janajati: 450, Female_FmQ: 824, Female_RsQ: 800 } },
-    "Electrical Engineering": { Regular: { Open: 370, Janajati: 480, Female_FmQ: 843, Female_RsQ: 800 }, FullFee: { Open: 1009, Janajati: 1500, Female_FmQ: 1638, Female_RsQ: 1600 } },
-    "Mechanical Engineering": { Regular: { Open: 334, Janajati: 490, Female_FmQ: 886, Female_RsQ: 850 }, FullFee: { Open: 943, Janajati: 1400, Female_FmQ: 1921, Female_RsQ: 1850 } },
-    "Architecture": { Regular: { Open: 1270, Janajati: 1350, Female_FmQ: 1285, Female_RsQ: 1250 }, FullFee: { Open: 2114, Janajati: 2600, Female_FmQ: 2498, Female_RsQ: 2450 } },
-    "Aerospace Engineering": { Regular: { Open: 210, Janajati: 290, Female_FmQ: 550, Female_RsQ: 520 }, FullFee: { Open: 640, Janajati: 750, Female_FmQ: 1120, Female_RsQ: 1050 } },
-    "Chemical Engineering": { Regular: { Open: 520, Janajati: 650, Female_FmQ: 1100, Female_RsQ: 1000 }, FullFee: { Open: 1850, Janajati: 2000, Female_FmQ: 2500, Female_RsQ: 2400 } }
+    "Civil Engineering": { Regular: { Open: 340, Janajati: 810, Female_FmQ: 616, Female_RsQ: 1580 }, FullFee: { Open: 786, Female_FmQ: 1063 } },
+    "Computer Engineering": { Regular: { Open: 32, Janajati: 569, Female_FmQ: 70, Female_RsQ: 835 }, FullFee: { Open: 204, Female_FmQ: 487 } },
+    "Electronics, Communication and Information Engineering": { Regular: { Open: 73, Janajati: 829, Female_FmQ: 381, Female_RsQ: 1357 }, FullFee: { Open: 269, Female_FmQ: 706 } },
+    "Electrical Engineering": { Regular: { Open: 264, Janajati: 1351, Female_FmQ: 631, Female_RsQ: 1679 }, FullFee: { Open: 695, Female_FmQ: 1011 } },
+    "Mechanical Engineering": { Regular: { Open: 296, Janajati: 1371, Female_FmQ: 452, Female_RsQ: 2607 }, FullFee: { Open: 669 } },
+    "Architecture": { Regular: { Open: 1112, Janajati: 2938, Female_RsQ: 2363 }, FullFee: { Open: 1913 } },
+    "Aerospace Engineering": { Regular: { Open: 327, Janajati: 1634, Female_FmQ: 508, Female_RsQ: 4364 }, FullFee: { Open: 1309, Female_FmQ: 1444 } },
+    "Chemical Engineering": { Regular: { Open: 832, Female_RsQ: 2241 }, FullFee: { Open: 2933 } }
   },
   Thapathali: {
     "Civil Engineering": { Regular: { Open: 387, Janajati: 680, Female_FmQ: 828, Female_RsQ: 810 }, FullFee: { Open: 1200, Janajati: 2100, Female_FmQ: 2248, Female_RsQ: 2200 } },
@@ -187,25 +190,59 @@ export const CUTOFFS: CutoffsData = {
     "Industrial Engineering": { Regular: { Open: 880, Janajati: 1050, Female_FmQ: 1550, Female_RsQ: 1500 }, FullFee: { Open: 2900, Janajati: 3200, Female_FmQ: 3600, Female_RsQ: 3500 } }
   },
   WRC: {
-    "Civil Engineering": { Regular: { Open: 693, Janajati: 1100, Female_FmQ: 1140, Female_RsQ: 1120 }, FullFee: { Open: 2448, Janajati: 5400, Female_FmQ: 5127, Female_RsQ: 5100 } },
-    "Computer Engineering": { Regular: { Open: 164, Janajati: 380, Female_FmQ: 282, Female_RsQ: 270 }, FullFee: { Open: 647, Janajati: 1200, Female_FmQ: 1223, Female_RsQ: 1200 } },
-    "Electronics, Communication and Information Engineering": { Regular: { Open: 408, Janajati: 680, Female_FmQ: 581, Female_RsQ: 550 }, FullFee: { Open: 1703, Janajati: 2500, Female_FmQ: 2340, Female_RsQ: 2300 } },
-    "Electrical Engineering": { Regular: { Open: 695, Janajati: 1050, Female_FmQ: 1150, Female_RsQ: 1100 }, FullFee: { Open: 3120, Janajati: 4200, Female_FmQ: 4100, Female_RsQ: 4000 } },
-    "Mechanical Engineering": { Regular: { Open: 620, Janajati: 950, Female_FmQ: 1080, Female_RsQ: 1000 }, FullFee: { Open: 2980, Janajati: 3900, Female_FmQ: 3850, Female_RsQ: 3800 } },
+    "Civil Engineering": { Regular: { Open: 711, Janajati: 2963, Female_FmQ: 740, Female_RsQ: 1279 }, FullFee: { Open: 2644 } },
+    "Computer Engineering": { Regular: { Open: 150, Janajati: 569, Female_FmQ: 192, Female_RsQ: 1357 }, FullFee: { Open: 743, Female_FmQ: 1074 } },
+    "Electronics, Communication and Information Engineering": { Regular: { Open: 398, Janajati: 829, Female_RsQ: 1679 }, FullFee: { Open: 1938 } },
+    "Electrical Engineering": { Regular: { Open: 442, Janajati: 2761, Female_FmQ: 1058, Female_RsQ: 1562 }, FullFee: { Open: 2570 } },
+    "Mechanical Engineering": { Regular: { Open: 670, Janajati: 2400, Female_FmQ: 867, Female_RsQ: 2607 }, FullFee: { Open: 2742 } },
     "Automobile Engineering": { Regular: { Open: 1200, Janajati: 1400, Female_FmQ: 1800, Female_RsQ: 1750 }, FullFee: { Open: 4100, Janajati: 4600, Female_FmQ: 4800, Female_RsQ: 4700 } },
-    "Geomatics Engineering": { Regular: { Open: 1180, Janajati: 1350, Female_FmQ: 1900, Female_RsQ: 1850 }, FullFee: { Open: 3450, Janajati: 4200, Female_FmQ: 4300, Female_RsQ: 4250 } }
+    "Geomatics Engineering": { Regular: { Open: 1487, Female_RsQ: 3822 }, FullFee: { Open: 4611 } }
   },
   ERC: {
-    "Civil Engineering": { Regular: { Open: 920, Janajati: 1400, Female_FmQ: 1600, Female_RsQ: 1550 }, FullFee: { Open: 3800, Janajati: 5800, Female_FmQ: 5700, Female_RsQ: 5600 } },
-    "Computer Engineering": { Regular: { Open: 240, Janajati: 480, Female_FmQ: 520, Female_RsQ: 500 }, FullFee: { Open: 1150, Janajati: 1900, Female_FmQ: 1850, Female_RsQ: 1800 } },
-    "Electronics, Communication and Information Engineering": { Regular: { Open: 650, Janajati: 980, Female_FmQ: 1100, Female_RsQ: 1050 }, FullFee: { Open: 2800, Janajati: 3800, Female_FmQ: 3700, Female_RsQ: 3600 } },
-    "Electrical Engineering": { Regular: { Open: 980, Janajati: 1350, Female_FmQ: 1500, Female_RsQ: 1450 }, FullFee: { Open: 3900, Janajati: 4900, Female_FmQ: 4800, Female_RsQ: 4700 } },
-    "Mechanical Engineering": { Regular: { Open: 890, Janajati: 1250, Female_FmQ: 1400, Female_RsQ: 1350 }, FullFee: { Open: 3600, Janajati: 4500, Female_FmQ: 4400, Female_RsQ: 4300 } },
-    "Agricultural Engineering": { Regular: { Open: 1450, Janajati: 1800, Female_FmQ: 2100, Female_RsQ: 2000 }, FullFee: { Open: 4800, Janajati: 5400, Female_FmQ: 5500, Female_RsQ: 5450 } },
-    "Architecture": { Regular: { Open: 1350, Janajati: 1700, Female_FmQ: 1900, Female_RsQ: 1850 }, FullFee: { Open: 3400, Janajati: 4200, Female_FmQ: 4100, Female_RsQ: 4050 } }
+    "Civil Engineering": { Regular: { Open: 1103, Janajati: 1140, Female_FmQ: 1350 }, FullFee: { Open: 4691 } },
+    "Computer Engineering": { Regular: { Open: 535, Janajati: 569, Female_FmQ: 1354 }, FullFee: { Open: 2190, Female_FmQ: 2564 } },
+    "Electronics, Communication and Information Engineering": { Regular: { Open: 907, Janajati: 1701, Female_FmQ: 1000 }, FullFee: { Open: 4525 } },
+    "Electrical Engineering": { Regular: { Open: 972, Janajati: 4574 }, FullFee: { Open: 4617 } },
+    "Mechanical Engineering": { Regular: { Open: 1189, Janajati: 2400 }, FullFee: { Open: 5322, Female_FmQ: 5736 } },
+    "Agricultural Engineering": { Regular: { Open: 2590 }, FullFee: { Open: 7103 } },
+    "Architecture": { Regular: { Open: 3031 }, FullFee: { Open: 7160 } }
   },
   ChEC: {
-    "Architecture": { Regular: { Open: 1150, Janajati: 1500, Female_FmQ: 1750, Female_RsQ: 1700 }, FullFee: { Open: 2950, Janajati: 3800, Female_FmQ: 3900, Female_RsQ: 3850 } }
+    "Architecture": { Regular: { Open: 2472 }, FullFee: { Open: 5747 } }
+  }
+};
+
+// Verified 2083 BS Final/Latest Published Admission List closing ranks (Pulchowk 1st-7th, WRC 1st-10th, ERC 1st-15th, ChEC 1st-6th)
+export const FINAL_CUTOFFS_2083: Partial<Record<CampusKey, ProgramCutoffMap>> = {
+  Pulchowk: {
+    "Civil Engineering": { Regular: { Open: 358, Janajati: 810, Female_FmQ: 616, Female_RsQ: 1580 }, FullFee: { Open: 1060, Female_FmQ: 1063 } },
+    "Computer Engineering": { Regular: { Open: 32, Janajati: 569, Female_FmQ: 70, Female_RsQ: 835 }, FullFee: { Open: 241, Female_FmQ: 617 } },
+    "Electronics, Communication and Information Engineering": { Regular: { Open: 75, Janajati: 829, Female_FmQ: 381, Female_RsQ: 1357 }, FullFee: { Open: 299, Female_FmQ: 912 } },
+    "Electrical Engineering": { Regular: { Open: 279, Janajati: 1351, Female_FmQ: 631, Female_RsQ: 1679 }, FullFee: { Open: 889, Female_FmQ: 1062 } },
+    "Mechanical Engineering": { Regular: { Open: 296, Janajati: 1371, Female_FmQ: 452, Female_RsQ: 2607 }, FullFee: { Open: 821 } },
+    "Architecture": { Regular: { Open: 1446, Janajati: 2938, Female_RsQ: 2363 }, FullFee: { Open: 1988 } },
+    "Aerospace Engineering": { Regular: { Open: 356, Janajati: 1634, Female_FmQ: 508, Female_RsQ: 4364 }, FullFee: { Open: 1712, Female_FmQ: 1444 } },
+    "Chemical Engineering": { Regular: { Open: 900, Female_RsQ: 2241 }, FullFee: { Open: 3610 } }
+  },
+  WRC: {
+    "Civil Engineering": { Regular: { Open: 892, Janajati: 4888, Female_FmQ: 1127, Female_RsQ: 4334 }, FullFee: { Open: 4428 } },
+    "Computer Engineering": { Regular: { Open: 245, Janajati: 2710, Female_FmQ: 291, Female_RsQ: 2983 }, FullFee: { Open: 1121, Female_FmQ: 2015 } },
+    "Electronics, Communication and Information Engineering": { Regular: { Open: 489, Janajati: 2912, Female_RsQ: 5620 }, FullFee: { Open: 3798, Female_FmQ: 3482 } },
+    "Electrical Engineering": { Regular: { Open: 697, Janajati: 2761, Female_FmQ: 1137, Female_RsQ: 1562 }, FullFee: { Open: 4162, Female_FmQ: 3086 } },
+    "Mechanical Engineering": { Regular: { Open: 1141, Janajati: 5810, Female_FmQ: 867, Female_RsQ: 2607 }, FullFee: { Open: 3488, Female_FmQ: 3504 } },
+    "Geomatics Engineering": { Regular: { Open: 1672, Female_RsQ: 3822 }, FullFee: { Open: 5603 } }
+  },
+  ERC: {
+    "Civil Engineering": { Regular: { Open: 1542, Janajati: 1140, Female_FmQ: 2065 }, FullFee: { Open: 7145 } },
+    "Computer Engineering": { Regular: { Open: 940, Janajati: 1701, Female_FmQ: 1354 }, FullFee: { Open: 6916, Female_FmQ: 3823 } },
+    "Electronics, Communication and Information Engineering": { Regular: { Open: 4192, Janajati: 1701, Female_FmQ: 1671 }, FullFee: { Open: 6461, Female_FmQ: 6259 } },
+    "Electrical Engineering": { Regular: { Open: 1004, Janajati: 4574, Female_FmQ: 1137 }, FullFee: { Open: 6264 } },
+    "Mechanical Engineering": { Regular: { Open: 2558, Janajati: 2400 }, FullFee: { Open: 6925, Female_FmQ: 6856 } },
+    "Agricultural Engineering": { Regular: { Open: 5512 }, FullFee: { Open: 7103 } },
+    "Architecture": { Regular: { Open: 5566 }, FullFee: { Open: 7160 } }
+  },
+  ChEC: {
+    "Architecture": { Regular: { Open: 2805 }, FullFee: { Open: 7007 } }
   }
 };
 

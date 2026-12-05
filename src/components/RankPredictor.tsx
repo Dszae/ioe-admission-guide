@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, type SyntheticEvent } from 'react';
-import { CUTOFFS, CAMPUS_NAMES, ALL_PROGRAMS } from '../data/admissionData';
+import { CUTOFFS, FINAL_CUTOFFS_2083, CAMPUS_NAMES, ALL_PROGRAMS } from '../data/admissionData';
 import { getProbability, getPhaseCutoff } from '../utils/calculations';
 import InfoDisclaimer from './common/InfoDisclaimer';
 import Faq, { type FaqItem } from './common/Faq';
@@ -44,6 +44,12 @@ const statusLabel = (status: string) => status.charAt(0) + status.slice(1).toLow
 
 // Closing rank for one campus/program under the chosen fee, quota and round, or null if not offered
 function closingRank(campus: CampusKey, program: string, feeType: FeeType, quota: QuotaType, phase: number): number | null {
+  if (phase > 1) {
+    const finalData = FINAL_CUTOFFS_2083[campus]?.[program]?.[feeType];
+    if (finalData) {
+      return Math.max(finalData[quota] || 0, finalData.Open);
+    }
+  }
   const feeData = CUTOFFS[campus]?.[program]?.[feeType];
   const base = feeData ? (feeData[quota] || feeData['Open']) : undefined;
   return base ? getPhaseCutoff(base, feeType, phase) : null;
@@ -435,7 +441,7 @@ export default function RankPredictor({ onNavigateTab, isHomepage = false }: Ran
 
         <InfoDisclaimer
           title="About these numbers"
-          text="Cutoffs are closing ranks from previous IOE admission lists. This year's closing ranks can move either way depending on how hard the paper was, how many students apply and how many seats are given up. Use them for planning. They don't guarantee admission."
+          text="Pulchowk (1st–7th lists), WRC (1st–10th lists), ERC (1st–15th lists) and ChEC (1st–6th lists) use closing ranks from the official 2083 BS admission lists; Thapathali and WRC Automobile (suspended in 2083) use preserved historical benchmarks. Closing ranks can shift every year depending on exam difficulty, applicants and seat withdrawals."
         />
       </div>
 
