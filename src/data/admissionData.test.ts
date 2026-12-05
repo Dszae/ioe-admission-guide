@@ -44,15 +44,21 @@ describe('Admission Data Integrity', () => {
     });
   });
 
-  it('verifies 2083 final closing ranks are >= first-list closing ranks', () => {
+  it('verifies 2083 final closing ranks are >= first-list closing ranks across all quotas', () => {
     Object.entries(FINAL_CUTOFFS_2083).forEach(([campusName, programMap]) => {
       Object.entries(programMap).forEach(([programName, feeMap]) => {
         (['Regular', 'FullFee'] as const).forEach(feeType => {
-          const finalOpen = feeMap[feeType]?.Open;
-          const firstOpen = CUTOFFS[campusName as CampusKey][programName]?.[feeType]?.Open;
-          if (finalOpen !== undefined && firstOpen !== undefined) {
-            expect(finalOpen).toBeGreaterThanOrEqual(firstOpen);
-          }
+          const finalFee = feeMap[feeType];
+          const firstFee = CUTOFFS[campusName as CampusKey][programName]?.[feeType];
+          if (!finalFee || !firstFee) return;
+          (['Open', 'Janajati', 'Female_FmQ', 'Female_RsQ'] as const).forEach(quota => {
+            const firstRank = firstFee[quota];
+            const finalRank = finalFee[quota];
+            if (firstRank !== undefined) {
+              expect(finalRank).toBeDefined();
+              expect(finalRank!).toBeGreaterThanOrEqual(firstRank);
+            }
+          });
         });
       });
     });
@@ -71,13 +77,14 @@ describe('Admission Data Integrity', () => {
     expect(CAMPUS_DETAILS.ChEC.description).not.toMatch(/Computer Engineering/i);
   });
 
-  it('checks that all campus details have complete information', () => {
-    Object.values(CAMPUS_DETAILS).forEach((details) => {
+  it('checks that all campus details have complete information and matching seat totals', () => {
+    (Object.entries(CAMPUS_DETAILS) as [CampusKey, (typeof CAMPUS_DETAILS)[CampusKey]][]).forEach(([campus, details]) => {
       expect(details.fullName).toBeDefined();
       expect(details.location).toBeDefined();
       expect(details.established).toBeGreaterThan(1900);
       expect(details.website.startsWith('https://')).toBe(true);
-      expect(details.totalSeats).toBeGreaterThan(0);
+      const seatSum = CAMPUS_SEATS[campus].reduce((sum, s) => sum + s.total, 0);
+      expect(details.totalSeats).toBe(seatSum);
     });
   });
 

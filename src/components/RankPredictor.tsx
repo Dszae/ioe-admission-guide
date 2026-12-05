@@ -51,7 +51,7 @@ function closingRank(campus: CampusKey, program: string, feeType: FeeType, quota
     }
   }
   const feeData = CUTOFFS[campus]?.[program]?.[feeType];
-  const base = feeData ? (feeData[quota] || feeData['Open']) : undefined;
+  const base = feeData ? Math.max(feeData[quota] || 0, feeData.Open) : undefined;
   return base ? getPhaseCutoff(base, feeType, phase) : null;
 }
 
@@ -123,7 +123,7 @@ function MeritList({ form, mode, phase, rank, showStatus }: {
     <aside className={`${card} p-5 sm:p-6`} aria-labelledby="merit-list-heading">
       <h2 id="merit-list-heading" className="text-base font-medium text-slate-900">Past closing ranks</h2>
       <p className="mt-1 text-sm text-slate-500">
-        {mode === 'campus' ? CAMPUS_NAMES[form.college] : form.program}, {form.feeType === 'FullFee' ? 'full fee' : 'regular'}, {QUOTA_LABEL[form.quota] || form.quota}, {phase === 1 ? 'first list' : 'final estimate'}
+        {mode === 'campus' ? CAMPUS_NAMES[form.college] : form.program}, {form.feeType === 'FullFee' ? 'full fee' : 'regular'}, {QUOTA_LABEL[form.quota] || form.quota}, {phase === 1 ? 'first list' : 'final list'}
       </p>
 
       <div className="mt-5 flex justify-between text-xs text-slate-500 pb-2 border-b-2 border-slate-900">
@@ -162,7 +162,9 @@ function MeritList({ form, mode, phase, rank, showStatus }: {
         {rank === null
           ? 'Enter your rank and it will be ruled into this list.'
           : reachable === 0
-            ? 'Every option here closed before your rank last time. Try the final list, another quota or full fee.'
+            ? (phase === 1
+              ? 'Every option here closed before your rank in the first list. Try the final list, another quota or full fee.'
+              : 'Every option here closed before your rank in the final list. Try another quota, full fee or an affiliated college.')
             : `${reachable} of ${rows.length} closed at or after your rank last time.`}
       </p>
     </aside>
@@ -287,7 +289,7 @@ export default function RankPredictor({ onNavigateTab, isHomepage = false }: Ran
     setResult({ ...getProbability(rank, cutoff, phase), cutoff, input: rank });
   };
 
-  const roundLabel = phase === 1 ? 'first list' : 'final list estimate';
+  const roundLabel = phase === 1 ? 'first list' : 'final list';
 
   return (
     <div className="animate-fadeIn">
@@ -326,7 +328,7 @@ export default function RankPredictor({ onNavigateTab, isHomepage = false }: Ran
 
             <div className="grid sm:grid-cols-2 gap-5 pb-6 mb-6 border-b border-slate-200">
               <Segmented label="Compare" value={mode} options={[['campus', 'One campus'], ['cross', 'All campuses']] as const} onChange={handleModeChange} />
-              <Segmented label="Merit list" value={phase} options={[[1, 'First list'], [2, 'Final (estimate)']] as const} onChange={(v) => { setPhase(v); setSubmitted(false); setResult(null); }} />
+              <Segmented label="Merit list" value={phase} options={[[1, 'First list'], [2, 'Final list']] as const} onChange={(v) => { setPhase(v); setSubmitted(false); setResult(null); }} />
             </div>
 
             <div className="grid sm:grid-cols-2 gap-5">
@@ -384,7 +386,7 @@ export default function RankPredictor({ onNavigateTab, isHomepage = false }: Ran
             <h2 className="text-xl font-medium border-b pb-2 mb-3">IOE admission prediction summary</h2>
             <p className="text-sm">Merit rank: {form.rank}</p>
             <p className="text-sm">Program: {form.program} ({form.feeType}, {form.quota})</p>
-            <p className="text-sm">Merit list: {phase === 1 ? 'first list' : 'final list estimate'}</p>
+            <p className="text-sm">Merit list: {phase === 1 ? 'first list' : 'final list'}</p>
           </div>
 
           {submitted && result && (

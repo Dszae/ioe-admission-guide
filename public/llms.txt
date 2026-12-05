@@ -23,27 +23,23 @@
 - [IOE Score-to-Rank Estimator](https://ioe-admission.dipeshsapkota7.com.np/estimator/)
 - [IOE Priority Form Optimizer](https://ioe-admission.dipeshsapkota7.com.np/priority/)
 - [IOE Admission Guide](https://ioe-admission.dipeshsapkota7.com.np/guide/)
-- [IOE Admission Checklist](https://ioe-admission.dipeshsapkota7.com.np/checklist/)
-- [IOE Admission Notices](https://ioe-admission.dipeshsapkota7.com.np/notices/)
 - [TU-Affiliated Engineering Colleges](https://ioe-admission.dipeshsapkota7.com.np/affiliated/)
 - [Compare IOE Engineering Disciplines](https://ioe-admission.dipeshsapkota7.com.np/compare/)
-- [IOE Fees and Living Costs](https://ioe-admission.dipeshsapkota7.com.np/financials/)
+- [IOE Fee Structure](https://ioe-admission.dipeshsapkota7.com.np/financials/)
 
 ## Overview
 IOE Admission Hub assists high school graduates (+2 / A-Level / Diploma in Engineering) in evaluating their admission probabilities into engineering programs across constituent campuses and affiliated colleges under Tribhuvan University.
 
 ## Core Modules & Capabilities
-- **Rank & Probability Predictor**: Evaluates student entrance ranks against multi-year historical cutoff benchmarks across regular and full-fee quotas.
-- **Constituent Campus Explorer**: Comprehensive seat matrix across all 5 constituent campuses (Pulchowk, Thapathali, WRC, ERC, ChEC) totaling 2,040 constituent engineering seats.
-- **Affiliated College Directory**: Details for 10 TU-affiliated private engineering colleges across Bagmati, Gandaki, and Koshi provinces.
-- **CBT Score Calculator**: Accurately computes net scores based on IOE's standard 140-mark entrance format with a 10% negative marking penalty for incorrect responses.
-- **Score-to-Rank Estimator**: Maps estimated entrance scores to historical percentile ranks based on archive distribution curves.
-- **Priority List Generator**: Builds tailored counseling priority order based on rank bracket, location preference, and financial scheme (regular vs. full-fee).
-- **Counseling & Document Checklist**: Step-by-step checklist of mandatory certificates, transcripts, citizenship, and quota endorsements.
-- **Official Notice Tracker**: Aggregated feed of authentic IOE entrance examination boards and campus counseling links.
+- **Rank & Probability Predictor**: Evaluates student entrance ranks against verified 2083 BS first-list and final-list closing ranks across Regular and Full Fee quotas.
+- **Constituent Campus Explorer**: Seat matrix across all 5 constituent campuses (Pulchowk, Thapathali, WRC, ERC, ChEC) totaling 2,040 constituent engineering seats per IOE B.E./B.Arch. Booklet 2083.
+- **Affiliated College Directory**: Details for 10 TU-affiliated private engineering colleges.
+- **CBT Score Calculator**: Computes net scores based on IOE's standard 140-mark entrance format with a 10% negative marking penalty for incorrect responses.
+- **Score-to-Rank Estimator**: Maps estimated entrance scores to likely rank ranges based on recent CBT score distributions.
+- **Priority List Generator**: Builds a Reach, Target, and Safety counseling priority order based on open-quota first-list closing ranks and the IOE auto-upgrade rule.
+- **IOE Fee Breakdown**: Official 4-year college expenditure from IOE Booklet 2083 (Regular, Full Fee, Foreign, and provisional affiliated college estimates), excluding personal living costs.
 
 ## Official Data Provenance & Disclaimers
-- All seat numbers, constituent program distributions, and official syllabi reflect authentic published documentation from the IOE Entrance Examination Board (entrance.ioe.edu.np) and IOE Central Admission Committee (admission.ioe.edu.np).
-- Cutoff ranks and admission percentiles are historical references from verified 2082 BS counseling archives.
-- Statistical estimations are guidance tools and do not constitute an official guarantee of admission. Official admissions are governed exclusively by IOE TU merit rank allocations.
-
+- Seat matrices, official syllabi, and fee tables reflect IOE B.E./B.Arch. Information Booklet 2083 (`ioe.tu.edu.np/downloads`) and `admission.ioe.edu.np`.
+- First-list and final-list closing ranks are compiled from official 2083 BS admission lists published by Pulchowk (1st–7th), Thapathali (1st–11th), WRC (1st–10th), ERC (1st–15th), and ChEC (1st–6th), with WRC Automobile (suspended in 2083) using a preserved historical benchmark.
+- Statistical estimations are guidance tools and do not guarantee admission. Official admissions are governed exclusively by IOE TU merit rank allocations.
