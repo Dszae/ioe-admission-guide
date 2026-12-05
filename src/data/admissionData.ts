@@ -167,8 +167,8 @@ export const ALL_PROGRAMS: string[] = [
 ];
 
 // First Admission List closing ranks:
-// - Pulchowk, WRC, ERC, ChEC: verified from official 2083 BS First/Revised-First Admission List PDFs
-// - Thapathali & WRC Automobile (suspended in 2083): preserved historical archive baseline
+// - Pulchowk, Thapathali, WRC, ERC, ChEC: verified from official 2083 BS First/Revised-First Admission List PDFs
+// - WRC Automobile (suspended in 2083): preserved historical archive baseline
 export const CUTOFFS: CutoffsData = {
   Pulchowk: {
     "Civil Engineering": { Regular: { Open: 340, Janajati: 810, Female_FmQ: 616, Female_RsQ: 1580 }, FullFee: { Open: 786, Female_FmQ: 1063 } },
@@ -181,13 +181,13 @@ export const CUTOFFS: CutoffsData = {
     "Chemical Engineering": { Regular: { Open: 832, Female_RsQ: 2241 }, FullFee: { Open: 2933 } }
   },
   Thapathali: {
-    "Civil Engineering": { Regular: { Open: 387, Janajati: 680, Female_FmQ: 828, Female_RsQ: 810 }, FullFee: { Open: 1200, Janajati: 2100, Female_FmQ: 2248, Female_RsQ: 2200 } },
-    "Computer Engineering": { Regular: { Open: 75, Janajati: 180, Female_FmQ: 510, Female_RsQ: 490 }, FullFee: { Open: 273, Janajati: 600, Female_FmQ: 814, Female_RsQ: 790 } },
-    "Electronics, Communication and Information Engineering": { Regular: { Open: 224, Janajati: 450, Female_FmQ: 936, Female_RsQ: 900 }, FullFee: { Open: 718, Janajati: 1100, Female_FmQ: 1087, Female_RsQ: 1050 } },
-    "Mechanical Engineering": { Regular: { Open: 463, Janajati: 750, Female_FmQ: 916, Female_RsQ: 900 }, FullFee: { Open: 1860, Janajati: 2600, Female_FmQ: 2424, Female_RsQ: 2400 } },
-    "Architecture": { Regular: { Open: 1018, Janajati: 1900, Female_FmQ: 1796, Female_RsQ: 1750 }, FullFee: { Open: 2581, Janajati: 4000, Female_FmQ: 3826, Female_RsQ: 3800 } },
-    "Automobile Engineering": { Regular: { Open: 950, Janajati: 1100, Female_FmQ: 1600, Female_RsQ: 1550 }, FullFee: { Open: 3100, Janajati: 3400, Female_FmQ: 3800, Female_RsQ: 3750 } },
-    "Industrial Engineering": { Regular: { Open: 880, Janajati: 1050, Female_FmQ: 1550, Female_RsQ: 1500 }, FullFee: { Open: 2900, Janajati: 3200, Female_FmQ: 3600, Female_RsQ: 3500 } }
+    "Civil Engineering": { Regular: { Open: 337, Janajati: 694, Female_FmQ: 576, Female_RsQ: 1279 }, FullFee: { Open: 1204 } },
+    "Computer Engineering": { Regular: { Open: 64, Janajati: 569, Female_FmQ: 178, Female_RsQ: 835 }, FullFee: { Open: 295, Female_FmQ: 481 } },
+    "Electronics, Communication and Information Engineering": { Regular: { Open: 144, Janajati: 829, Female_FmQ: 450, Female_RsQ: 753 }, FullFee: { Open: 529, Female_FmQ: 768 } },
+    "Mechanical Engineering": { Regular: { Open: 377, Janajati: 1371, Female_FmQ: 452, Female_RsQ: 2607 }, FullFee: { Open: 1010, Female_FmQ: 1085 } },
+    "Architecture": { Regular: { Open: 964, Janajati: 2938, Female_RsQ: 2103 }, FullFee: { Open: 2357 } },
+    "Automobile Engineering": { Regular: { Open: 1323, Janajati: 1634, Female_RsQ: 4364 }, FullFee: { Open: 3829, Female_FmQ: 4157 } },
+    "Industrial Engineering": { Regular: { Open: 1110, Janajati: 2761, Female_RsQ: 2139 }, FullFee: { Open: 4037 } }
   },
   WRC: {
     "Civil Engineering": { Regular: { Open: 711, Janajati: 2963, Female_FmQ: 740, Female_RsQ: 1279 }, FullFee: { Open: 2644 } },
@@ -212,7 +212,7 @@ export const CUTOFFS: CutoffsData = {
   }
 };
 
-// Verified 2083 BS Final/Latest Published Admission List closing ranks (Pulchowk 1st-7th, WRC 1st-10th, ERC 1st-15th, ChEC 1st-6th)
+// Verified 2083 BS Final/Latest Published Admission List closing ranks (Pulchowk 1st-7th, Thapathali 1st-11th, WRC 1st-10th, ERC 1st-15th, ChEC 1st-6th)
 export const FINAL_CUTOFFS_2083: Partial<Record<CampusKey, ProgramCutoffMap>> = {
   Pulchowk: {
     "Civil Engineering": { Regular: { Open: 358, Janajati: 810, Female_FmQ: 616, Female_RsQ: 1580 }, FullFee: { Open: 1060, Female_FmQ: 1063 } },
@@ -223,6 +223,15 @@ export const FINAL_CUTOFFS_2083: Partial<Record<CampusKey, ProgramCutoffMap>> = 
     "Architecture": { Regular: { Open: 1446, Janajati: 2938, Female_RsQ: 2363 }, FullFee: { Open: 1988 } },
     "Aerospace Engineering": { Regular: { Open: 356, Janajati: 1634, Female_FmQ: 508, Female_RsQ: 4364 }, FullFee: { Open: 1712, Female_FmQ: 1444 } },
     "Chemical Engineering": { Regular: { Open: 900, Female_RsQ: 2241 }, FullFee: { Open: 3610 } }
+  },
+  Thapathali: {
+    "Civil Engineering": { Regular: { Open: 597, Janajati: 2963, Female_FmQ: 1082, Female_RsQ: 4357 }, FullFee: { Open: 1916 } },
+    "Computer Engineering": { Regular: { Open: 114, Janajati: 2912, Female_FmQ: 481, Female_RsQ: 1305 }, FullFee: { Open: 3446, Female_FmQ: 1124 } },
+    "Electronics, Communication and Information Engineering": { Regular: { Open: 308, Janajati: 4888, Female_FmQ: 621, Female_RsQ: 753 }, FullFee: { Open: 884, Female_FmQ: 1473 } },
+    "Mechanical Engineering": { Regular: { Open: 447, Janajati: 5810, Female_FmQ: 577, Female_RsQ: 2851 }, FullFee: { Open: 1418, Female_FmQ: 1473 } },
+    "Architecture": { Regular: { Open: 1918, Janajati: 2938, Female_RsQ: 2103 }, FullFee: { Open: 3010 } },
+    "Automobile Engineering": { Regular: { Open: 1807, Janajati: 1634, Female_RsQ: 4364 }, FullFee: { Open: 6684, Female_FmQ: 5034 } },
+    "Industrial Engineering": { Regular: { Open: 1813, Janajati: 2761, Female_RsQ: 2139 }, FullFee: { Open: 5558 } }
   },
   WRC: {
     "Civil Engineering": { Regular: { Open: 892, Janajati: 4888, Female_FmQ: 1127, Female_RsQ: 4334 }, FullFee: { Open: 4428 } },
