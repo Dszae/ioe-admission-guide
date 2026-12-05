@@ -15,25 +15,23 @@ const ROWS: { label: string; note?: string; values: string[]; total?: boolean }[
   { label: 'Refundable deposit', values: ['3,400', '40,000', '1,15,000', 'About 10,000–30,000'] },
   { label: 'First payment', note: 'Semester 1, one-time fee and deposit', values: ['17,669', '2,16,470', '5,35,599', 'About 2–4 lakh'] },
   { label: 'Remaining 7 semesters', note: '7 × all charges per semester', values: ['48,818', '3,69,362', '10,30,162', 'Varies by college'] },
-  { label: '4-year fees', note: '8 semesters and one-time fee, no deposit', values: ['63,087', '5,45,832', '14,50,761', 'About 10–16 lakh'] },
-  { label: '4-year living', note: '48 months at about 10,000', values: ['≈ 4,80,000', '≈ 4,80,000', '≈ 4,80,000', '≈ 4,80,000'] },
-  { label: '4-year total', note: 'Fees and living', values: ['≈ 5,43,087', '≈ 10,25,832', '≈ 19,30,761', '≈ 14.8–20.8 lakh'], total: true }
+  { label: '4-year college total', note: '8 semesters and one-time fee, no deposit', values: ['63,087', '5,45,832', '14,50,761', 'About 10–16 lakh'], total: true }
 ];
 
-// Four-year totals for the bar comparison, smallest first; affiliated is a range
+// Four-year college totals for the bar comparison, smallest first; affiliated is a range
 const TOTALS = [
-  { label: 'Regular', low: 543087, high: 543087, text: '5,43,087' },
-  { label: 'Full fee', low: 1025832, high: 1025832, text: '10,25,832' },
-  { label: 'Affiliated', low: 1480000, high: 2080000, text: '14.8–20.8 lakh' },
-  { label: 'Foreign', low: 1930761, high: 1930761, text: '19,30,761' }
+  { label: 'Regular', low: 63087, high: 63087, text: '63,087' },
+  { label: 'Full fee', low: 545832, high: 545832, text: '5,45,832' },
+  { label: 'Foreign', low: 1450761, high: 1450761, text: '14,50,761' },
+  { label: 'Affiliated', low: 1000000, high: 1600000, text: '10–16 lakh' }
 ];
-const MAX = 2080000;
+const MAX = 1600000;
 
 export default function FinancialsBreakdown(_props: FinancialsBreakdownProps) {
   return (
     <div className="animate-fadeIn">
       <PageHeader
-        title="Fees and living costs over 4 years"
+        title="College fees over 4 years"
         meta={
           <>
             Source:{' '}
@@ -44,12 +42,12 @@ export default function FinancialsBreakdown(_props: FinancialsBreakdownProps) {
           </>
         }
       >
-        Tuition, one-time charges, refundable deposits, first payments and estimated living costs for each way of enrolling.
+        Tuition, one-time charges, refundable deposits and first payments for each way of enrolling.
       </PageHeader>
 
       <section aria-labelledby="totals-heading" className="max-w-3xl">
-        <h2 id="totals-heading" className={h2}>Four years, fees and living</h2>
-        <p className="mt-1 text-sm text-slate-500">Nepali rupees, rounded estimates</p>
+        <h2 id="totals-heading" className={h2}>Four years, college expenditure</h2>
+        <p className="mt-1 text-sm text-slate-500">Nepali rupees, excluding refundable deposits and living expenses</p>
         <ul className="mt-6 space-y-4">
           {TOTALS.map(t => (
             <li key={t.label} className="grid grid-cols-[88px_minmax(0,1fr)] sm:grid-cols-[96px_minmax(0,1fr)_128px] items-center gap-x-4 gap-y-1">
@@ -112,7 +110,7 @@ export default function FinancialsBreakdown(_props: FinancialsBreakdownProps) {
         </div>
       </section>
 
-      <section className="mt-12 grid md:grid-cols-2 gap-x-12 gap-y-8 max-w-4xl" aria-label="Payments and living">
+      <section className="mt-12 grid md:grid-cols-2 gap-x-12 gap-y-8 max-w-4xl" aria-label="Payments and scholarships">
         <div>
           <h3 className={h3}>How payments work</h3>
           <p className="mt-2 text-sm text-slate-600 leading-relaxed">
@@ -120,9 +118,9 @@ export default function FinancialsBreakdown(_props: FinancialsBreakdownProps) {
           </p>
         </div>
         <div>
-          <h3 className={h3}>Hostel and living</h3>
+          <h3 className={h3}>Hostel and scholarships</h3>
           <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-            Hostel rooms are subsidized but limited, and each campus allots them by its own quota and entrance rank. Off campus, about Rs. 10,000 a month covers food and a shared room near Pulchowk, Thapathali, WRC or ERC.
+            Hostel rooms are subsidized but limited, and each campus allots them by its own quota and entrance rank.
           </p>
           <p className="mt-2 text-sm text-slate-600 leading-relaxed">
             Affiliated private colleges have to give full scholarships to 10% of their seats, awarded by IOE entrance rank.
@@ -132,7 +130,7 @@ export default function FinancialsBreakdown(_props: FinancialsBreakdownProps) {
 
       <InfoDisclaimer
         title="How firm these numbers are"
-        text="Constituent campus figures are from the latest published IOE B.E./B.Arch. Booklet 2083, carried as the baseline for 2084/085 until IOE issues an updated booklet. Living costs are rough and depend on where and how you live. Confirm affiliated college fees with each college."
+        text="Constituent campus figures are from the latest published IOE B.E./B.Arch. Booklet 2083, carried as the baseline for 2084/085 until IOE issues an updated booklet. Personal living and hostel expenses are not included. Confirm affiliated college fees with each college."
       />
     </div>
   );

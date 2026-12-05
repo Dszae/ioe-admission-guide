@@ -343,7 +343,7 @@ export default function PriorityGenerator({ onNavigateTab }: PriorityGeneratorPr
         </section>
       )}
 
-      <RelatedTools onNavigate={onNavigateTab} items={[['financials', 'Fees and living costs'], ['guide', 'Admission guide']]} />
+      <RelatedTools onNavigate={onNavigateTab} items={[['financials', 'College fees'], ['guide', 'Admission guide']]} />
 
       <InfoDisclaimer
         title="How the order is built"

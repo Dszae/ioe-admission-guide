@@ -80,7 +80,7 @@ export interface FacultyInfo {
 export interface FinancialPlan {
   type: string;
   tuition: string;
-  living: string;
+  living?: string;
   total: string;
   notes: string;
   tuitionSubtext?: string;

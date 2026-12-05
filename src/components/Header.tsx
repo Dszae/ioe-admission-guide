@@ -45,7 +45,7 @@ const NAV_GROUPS: NavGroup[] = [
       { id: 'campuses', label: 'Constituent campuses' },
       { id: 'affiliated', label: 'Affiliated colleges' },
       { id: 'compare', label: 'Compare disciplines' },
-      { id: 'financials', label: 'Fees and living costs' }
+      { id: 'financials', label: 'College fees' }
     ]
   },
   {
