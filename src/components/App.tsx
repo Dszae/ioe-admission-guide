@@ -45,7 +45,7 @@ const TAB_PATHS: Record<TabId, string> = {
 
 const TAB_SEO: Record<TabId, [string, string]> = {
   predictor: ['IOE Predictor — TU Entrance Rank & Cutoff Intelligence', 'Calculate your TU IOE admission chances across Pulchowk, Thapathali, WRC, and ERC using verified historical closing ranks. Free rank predictor for IOE entrance.'],
-  profile: ['Dipesh Sapkota — Creator of IOE Admission Hub', 'Dipesh Sapkota is the software developer and creator of IOE Admission Hub and IOE Predictor, building open-access engineering tools for students in Nepal.'],
+  profile: ['Dipesh Sapkota — Creator of IOE Admission Hub', 'Dipesh Sapkota is a Computer Engineering student at IOE Thapathali Campus and the creator of IOE Admission Hub and IOE Predictor, building open-access engineering tools for students in Nepal.'],
   calculator: ['IOE CBT Marks Calculator & Question Pattern (140 Full Marks) | IOE Admission Hub', 'Calculate IOE CBT marks, duration, 40% pass threshold, and exact 10% negative-marking penalty rules on IOE Admission Hub.'],
   estimator: ['IOE Score-to-Rank Estimator & Merit Curves | IOE Admission Hub', 'Estimate historical IOE entrance merit-rank brackets from raw CBT exam scores using benchmark percentile curves on IOE Admission Hub.'],
   campuses: ['IOE Constituent Campuses & 2,040 Seat Matrix | IOE Admission Hub', 'IOE constituent campus profiles, programs, facilities, and 2,040 seat matrix capacities for Pulchowk, Thapathali, WRC, ERC, and Chitwan.'],
@@ -213,21 +213,23 @@ export default function App({ initialTab = 'predictor', isHomepage = false }: Ap
               />
               <div className="min-w-0">
                 <h1 className="text-3xl sm:text-4xl font-medium text-slate-900 leading-tight tracking-[-0.015em]">Dipesh Sapkota</h1>
-                <p className="mt-2 text-base text-slate-600">Software developer and creator of IOE Predictor (IOE Admission Hub)</p>
+                <p className="mt-2 text-base text-slate-600">Computer Engineering student at IOE Thapathali Campus. Creator of IOE Predictor (IOE Admission Hub)</p>
                 <p className="mt-1 text-sm text-slate-500">Kathmandu, Nepal</p>
               </div>
             </header>
 
-            <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm" aria-label="Dipesh Sapkota profiles">
+            <ul className="mt-6 flex flex-wrap gap-2" aria-label="Dipesh Sapkota profiles">
               {([
-                ['Website', 'https://www.dipeshsapkota7.com.np/', 'noopener noreferrer author'],
-                ['GitHub', 'https://github.com/Dszae', 'noopener noreferrer me'],
-                ['LinkedIn', 'https://www.linkedin.com/in/dipeshsapkota7/', 'noopener noreferrer me'],
-                ['Instagram', 'https://instagram.com/dsz.ae', 'noopener noreferrer me'],
-                ['X', 'https://x.com/Dszae', 'noopener noreferrer me']
-              ] as const).map(([label, href, rel]) => (
+                ['Website', 'https://www.dipeshsapkota7.com.np/', 'noopener noreferrer author', <><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></>],
+                ['GitHub', 'https://github.com/Dszae', 'noopener noreferrer me', <><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /><path d="M9 18c-4.51 2-5-2-7-2" /></>],
+                ['LinkedIn', 'https://www.linkedin.com/in/dipeshsapkota7/', 'noopener noreferrer me', <><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></>],
+                ['Instagram', 'https://instagram.com/dsz.ae', 'noopener noreferrer me', <><rect x="2" y="2" width="20" height="20" rx="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /><path d="M17.5 6.5h.01" /></>],
+                ['X', 'https://x.com/Dszae', 'noopener noreferrer me', <path fill="currentColor" stroke="none" d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.59l5.24 6.93zM17.61 20.64h2.04L6.49 3.24H4.3z" />]
+              ] as const).map(([label, href, rel, icon]) => (
                 <li key={label}>
-                  <a href={href} target="_blank" rel={rel} className="font-medium text-slate-700 hover:text-ink transition-colors">{label}</a>
+                  <a href={href} target="_blank" rel={rel} aria-label={label} title={label} className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 text-slate-600 hover:text-ink hover:border-slate-400 transition-colors">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{icon}</svg>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -235,7 +237,7 @@ export default function App({ initialTab = 'predictor', isHomepage = false }: Ap
             <section className="mt-12 space-y-4 text-[15px] text-slate-700 leading-relaxed" aria-labelledby="about-heading">
               <h2 id="about-heading" className="text-lg font-medium text-slate-900">Why I built IOE Predictor</h2>
               <p>
-                I'm Dipesh Sapkota, a software developer in Kathmandu. I built and maintain IOE Predictor (also called IOE Admission Hub), a free site for students sitting the Institute of Engineering entrance exam at Tribhuvan University.
+                I'm Dipesh Sapkota, a Computer Engineering student at IOE Thapathali Campus in Kathmandu. I built and maintain IOE Predictor (also called IOE Admission Hub), a free site for students sitting the Institute of Engineering entrance exam at Tribhuvan University.
               </p>
               <p>When I was preparing for the IOE entrance myself, three things were hard to find out:</p>
               <ul className="list-disc pl-5 space-y-2 text-slate-600">
@@ -254,11 +256,11 @@ export default function App({ initialTab = 'predictor', isHomepage = false }: Ap
               items={[
                 {
                   q: 'Who created the IOE Predictor?',
-                  a: <>The IOE Predictor and IOE Admission Hub platform were created and developed by Dipesh Sapkota, a software developer from Kathmandu, Nepal, to provide transparent cutoff analytics, CBT score calculators, and counseling intelligence for Tribhuvan University engineering applicants.</>
+                  a: <>The IOE Predictor and IOE Admission Hub platform were created and developed by Dipesh Sapkota, a Computer Engineering student at IOE Thapathali Campus, Kathmandu, to provide transparent cutoff analytics, CBT score calculators, and counseling intelligence for Tribhuvan University engineering applicants.</>
                 },
                 {
                   q: 'Who is Dipesh Sapkota?',
-                  a: 'Dipesh Sapkota is a software engineer, web developer, and the creator of IOE Admission Hub (IOE Predictor). He specializes in building accessible, data-driven web tools for education and open-source applications in Nepal.'
+                  a: 'Dipesh Sapkota is a Computer Engineering student at IOE Thapathali Campus and the creator of IOE Admission Hub (IOE Predictor). He builds free web tools for engineering applicants in Nepal.'
                 },
                 {
                   q: 'What tools has Dipesh Sapkota built for IOE applicants?',

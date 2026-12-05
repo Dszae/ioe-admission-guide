@@ -106,7 +106,7 @@ npm run preview
 ## 👨‍💻 Creator & Author
 
 **Dipesh Sapkota**  
-Software Developer & Creator of [IOE Admission Hub](https://ioe-admission.dipeshsapkota7.com.np/) and [IOE Predictor](https://ioe-admission.dipeshsapkota7.com.np/predictor/).
+Computer Engineering student at IOE Thapathali Campus. Creator of [IOE Admission Hub](https://ioe-admission.dipeshsapkota7.com.np/) and [IOE Predictor](https://ioe-admission.dipeshsapkota7.com.np/predictor/).
 
 - 🌐 **Personal Website**: [https://www.dipeshsapkota7.com.np/](https://www.dipeshsapkota7.com.np/)
 - 🐙 **GitHub**: [@Dszae](https://github.com/Dszae)

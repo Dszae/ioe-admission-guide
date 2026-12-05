@@ -194,7 +194,7 @@ const HOME_FAQ: FaqItem[] = [
   },
   {
     q: 'Who built and maintains IOE Admission Hub and IOE Predictor?',
-    a: <>IOE Admission Hub and IOE Predictor were engineered and developed by <a href="https://www.dipeshsapkota7.com.np/" target="_blank" rel="noopener noreferrer author" className="text-ink underline underline-offset-2 decoration-ink/30 hover:decoration-ink">Dipesh Sapkota</a>, a software developer from Kathmandu, Nepal, to provide open-source, accurate entrance and cutoff intelligence for engineering students.</>
+    a: <>IOE Admission Hub and IOE Predictor were engineered and developed by <a href="https://www.dipeshsapkota7.com.np/" target="_blank" rel="noopener noreferrer author" className="text-ink underline underline-offset-2 decoration-ink/30 hover:decoration-ink">Dipesh Sapkota</a>, a Computer Engineering student at IOE Thapathali Campus, Kathmandu, to provide open-source, accurate entrance and cutoff intelligence for engineering students.</>
   }
 ];
 
@@ -213,7 +213,7 @@ const PREDICTOR_FAQ: FaqItem[] = [
   },
   {
     q: 'Who created the IOE Predictor?',
-    a: <>The IOE Predictor was created and built by <a href="https://www.dipeshsapkota7.com.np/" target="_blank" rel="noopener noreferrer author" className="text-ink underline underline-offset-2 decoration-ink/30 hover:decoration-ink">Dipesh Sapkota</a>, a software developer from Kathmandu, Nepal, to help engineering aspirants navigate IOE admissions with confidence.</>
+    a: <>The IOE Predictor was created and built by <a href="https://www.dipeshsapkota7.com.np/" target="_blank" rel="noopener noreferrer author" className="text-ink underline underline-offset-2 decoration-ink/30 hover:decoration-ink">Dipesh Sapkota</a>, a Computer Engineering student at IOE Thapathali Campus, Kathmandu, to help engineering aspirants navigate IOE admissions with confidence.</>
   }
 ];
 
