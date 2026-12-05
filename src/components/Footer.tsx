@@ -94,7 +94,7 @@ export default function Footer({ showOfficialPortals = false }: FooterProps) {
         <p className="mt-12 max-w-3xl text-sm text-slate-500 leading-relaxed">
           IOE Admission Hub is an independent project. It is not run by, affiliated with or endorsed by Tribhuvan University (TU) or the Institute of Engineering (IOE). Final cutoffs, schedules and procedures come from the IOE Entrance Examination Board, so check every announcement at{' '}
           <a href="https://entrance.ioe.edu.np" target="_blank" rel="noopener noreferrer" className="text-slate-700 underline underline-offset-2 hover:text-slate-900">entrance.ioe.edu.np</a>.
-          {' '}Fees and rules follow the IOE Booklet 2083 (2083/084 intake). Past cutoffs come from IOE archives.
+          {' '}Fees and rules follow the latest published IOE Booklet 2083. Past cutoffs come from IOE archives.
         </p>
 
         <div className="mt-8 pt-6 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm">

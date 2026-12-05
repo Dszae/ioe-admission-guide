@@ -75,15 +75,15 @@ function DefList({ items }: { items: string[][] }) {
 export default function AdmissionGuide(_props: AdmissionGuideProps) {
   return (
     <div className="animate-fadeIn max-w-3xl">
-      <PageHeader title="IOE admission handbook and counseling procedure" meta="Checked for the 2083/084 admission cycle">
+      <PageHeader title="IOE admission handbook and counseling procedure" meta="2084/085 intake (reference schedule from 2083/084)">
         Seat rules, quota verification and the central counseling timeline at Tribhuvan University's Institute of Engineering.
       </PageHeader>
 
       <section aria-labelledby="schedule-heading">
         <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-          <h2 id="schedule-heading" className={h2}>Admission schedule, 2083/084 intake</h2>
+          <h2 id="schedule-heading" className={h2}>Reference schedule (2083/084 intake — 2084/085 dates TBA)</h2>
           <a
-            href="https://admission.ioe.edu.np/be/2083/public/guideline"
+            href="https://admission.ioe.edu.np/"
             target="_blank"
             rel="noopener noreferrer"
             className="text-sm font-medium text-ink hover:text-ink-hover transition-colors"
@@ -157,7 +157,7 @@ export default function AdmissionGuide(_props: AdmissionGuideProps) {
 
       <InfoDisclaimer
         title="Where these rules come from"
-        text="Taken from the IOE B.E./B.Arch. Information Booklet 2083 and the central admission portal (admission.ioe.edu.np). Each campus also sets its own details, like which bank takes the voucher and office hours."
+        text="Taken from the latest published IOE B.E./B.Arch. Information Booklet 2083 and the central admission portal (admission.ioe.edu.np). The schedule above shows the completed 2083/084 dates as a reference until IOE publishes the 2084/085 timeline. Each campus also sets its own details, like which bank takes the voucher and office hours."
       />
     </div>
   );

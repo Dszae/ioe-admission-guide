@@ -40,7 +40,7 @@ export default function FinancialsBreakdown(_props: FinancialsBreakdownProps) {
             <a href="https://ioe.tu.edu.np/downloads" target="_blank" rel="noopener noreferrer" className="text-ink hover:text-ink-hover transition-colors">
               IOE Booklet 2083 <span aria-hidden="true">↗</span>
             </a>{' '}
-            (2083/084 intake)
+            (latest published — 2083/084 booklet)
           </>
         }
       >
@@ -132,7 +132,7 @@ export default function FinancialsBreakdown(_props: FinancialsBreakdownProps) {
 
       <InfoDisclaimer
         title="How firm these numbers are"
-        text="Constituent campus figures are from the IOE B.E./B.Arch. Booklet 2083 for the 2083/084 intake. Living costs are rough and depend on where and how you live. Confirm affiliated college fees with each college."
+        text="Constituent campus figures are from the latest published IOE B.E./B.Arch. Booklet 2083, carried as the baseline for 2084/085 until IOE issues an updated booklet. Living costs are rough and depend on where and how you live. Confirm affiliated college fees with each college."
       />
     </div>
   );

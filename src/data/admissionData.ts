@@ -15,16 +15,16 @@ import type {
  * 
  * Provenance & Verification:
  * - Data Source: Institute of Engineering (IOE), Tribhuvan University
- * - Official Reference: IOE Entrance Examination Information Booklet & Historical Closing Rank Archives (2082 BS)
+ * - Official Reference: IOE Entrance Examination Information Booklet (2083 BS) & Historical Closing Rank Archives
  * - Academic Cycle: Undergraduate B.E. / B.Arch Entrance & Admissions
- * - Last Verified: October 2026
+ * - Last Verified: December 2026
  * 
  * Note: Historical closing ranks represent past admissions and serve as a statistical reference.
  * Cutoff ranks for subsequent academic years fluctuate based on test difficulty, applicant volume, and seat changes.
  */
 
 export const ADMISSION_METADATA: AdmissionMetadata = {
-  academicYear: "2083/084 (2083 BS)",
+  academicYear: "2084/085 (2084 BS)",
   governingBody: "Institute of Engineering (IOE), Tribhuvan University",
   examFormat: "Computer Based Test (CBT)",
   totalMarks: 140,
@@ -32,8 +32,8 @@ export const ADMISSION_METADATA: AdmissionMetadata = {
   passPercentage: 40, // 56 marks
   negativeMarking: "10% per incorrect answer (-0.1 for 1-mark, -0.2 for 2-mark)",
   totalConstituentSeats: 2040,
-  sourceUrl: "https://admission.ioe.edu.np/be/2083/public/guideline",
-  disclaimer: "This platform is an independent educational guide for Nepalese students. Fee structures and rules are verified against IOE B.E./B.Arch Booklet 2083 (2083/084 Intake). Cutoff predictions and priority recommendations are statistical heuristics derived from historical admission archives. Official admissions are solely governed by the IOE Entrance Examination Board."
+  sourceUrl: "https://admission.ioe.edu.np/",
+  disclaimer: "This platform is an independent educational guide for Nepalese students. Fee structures and rules follow the latest published IOE B.E./B.Arch Booklet 2083 until the 2084/085 booklet is released. Cutoff predictions and priority recommendations are statistical heuristics derived from historical admission archives. Official admissions are solely governed by the IOE Entrance Examination Board."
 };
 
 export const CAMPUS_NAMES: Record<CampusKey, string> = {
@@ -894,12 +894,12 @@ export const FINANCIALS: Record<string, FinancialPlan> = {
 };
 
 export const OFFICIAL_PORTALS: OfficialPortal[] = [
-  { name: "IOE Central Admission Portal (2083)", url: "https://admission.ioe.edu.np/be/2083/public/guideline", type: "Official Central Admission Portal", authority: "Central Admission Committee" },
+  { name: "IOE Central Admission Portal", url: "https://admission.ioe.edu.np/", type: "Official Central Admission Portal", authority: "Central Admission Committee" },
   { name: "IOE Official Downloads (Booklet & Syllabus)", url: "https://ioe.tu.edu.np/downloads", type: "Official Downloads Repository", authority: "Tribhuvan University" },
   { name: "IOE Entrance Examination Portal", url: "https://entrance.ioe.edu.np/", type: "Application & Results Portal", authority: "IOE Entrance Board" },
   { name: "IOE Central Official Portal", url: "https://ioe.tu.edu.np/", type: "Official University Site", authority: "Tribhuvan University" },
   { name: "IOE Official Notices Board", url: "https://ioe.tu.edu.np/notices", type: "Circulars & Notices", authority: "Dean's Office" },
-  { name: "Pulchowk Campus Admission Portal", url: "https://admission.pcampus.edu.np/be/2083", type: "Constituent Campus Portal", authority: "Lalitpur" },
+  { name: "Pulchowk Campus Admission Portal", url: "https://admission.pcampus.edu.np/", type: "Constituent Campus Portal", authority: "Lalitpur" },
   { name: "Thapathali Campus Admission Portal", url: "https://admission.tcioe.edu.np", type: "Constituent Campus Portal", authority: "Kathmandu" },
   { name: "Pashchimanchal Campus (WRC) Admission Portal", url: "https://admission.ioepas.edu.np/", type: "Constituent Campus Portal", authority: "Pokhara" },
   { name: "Purwanchal Campus (ERC) Admission Portal", url: "http://ioepc.edu.np/", type: "Constituent Campus Portal", authority: "Dharan" },
