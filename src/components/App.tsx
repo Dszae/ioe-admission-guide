@@ -1,4 +1,5 @@
 import { useState, useEffect, lazy, Suspense } from 'react';
+import { SITE_SEO, TAB_SEO } from '../data/seo';
 import Header from './Header';
 import Footer from './Footer';
 import RankPredictor from './RankPredictor';
@@ -41,20 +42,6 @@ const TAB_PATHS: Record<TabId, string> = {
   guide: '/guide/',
   financials: '/financials/',
   syllabus: '/syllabus/'
-};
-
-const TAB_SEO: Record<TabId, [string, string]> = {
-  predictor: ['IOE Predictor — TU Entrance Rank & Cutoff Intelligence', 'Calculate your TU IOE admission chances across Pulchowk, Thapathali, WRC, and ERC using verified historical closing ranks. Free rank predictor for IOE entrance.'],
-  profile: ['Dipesh Sapkota — Creator of IOE Admission Hub', 'Dipesh Sapkota is a Computer Engineering student at IOE Thapathali Campus and the creator of IOE Admission Hub and IOE Predictor, building open-access engineering tools for students in Nepal.'],
-  calculator: ['IOE CBT Marks Calculator & Question Pattern (140 Full Marks) | IOE Admission Hub', 'Calculate IOE CBT marks, duration, 40% pass threshold, and exact 10% negative-marking penalty rules on IOE Admission Hub.'],
-  estimator: ['IOE Score-to-Rank Estimator & Merit Curves | IOE Admission Hub', 'Estimate historical IOE entrance merit-rank brackets from raw CBT exam scores using benchmark percentile curves on IOE Admission Hub.'],
-  campuses: ['IOE Constituent Campuses & 2,040 Seat Matrix | IOE Admission Hub', 'IOE constituent campus profiles, programs, facilities, and 2,040 seat matrix capacities for Pulchowk, Thapathali, WRC, ERC, and Chitwan.'],
-  affiliated: ['TU-Affiliated Engineering Colleges Directory & Fees | IOE Admission Hub', 'Comprehensive reference directory and fee comparisons for 10 TU-affiliated private engineering colleges in Nepal.'],
-  compare: ['Compare IOE Engineering Disciplines & Career Scope | IOE Admission Hub', 'Compare IOE engineering discipline focus areas, curriculum overlap, and industry career directions on IOE Admission Hub.'],
-  priority: ['IOE Priority Form Optimizer & Counseling Strategy | IOE Admission Hub', 'Build an algorithmic Reach, Target, and Safety IOE counseling preference sequence using historical cutoff data on IOE Admission Hub.'],
-  guide: ['IOE Admission Guide & Counseling Handbook (2084/085) | IOE Admission Hub', 'Comprehensive IOE counseling handbook: merit-list rounds, auto-upgrade rules, physical document verification, and affirmative action quotas.'],
-  financials: ['IOE Fee Structure & 4-Year Tuition Cost (Regular vs Full Fee) | IOE Admission Hub', 'Compare 4-year college tuition and fee structures between IOE Regular, Full Fee, and Foreign schemes on IOE Admission Hub.'],
-  syllabus: ['IOE Syllabus — Official IOE Entrance Examination Syllabus & Blueprint | IOE Admission Hub', 'Official IOE syllabus: Complete chapter-wise curriculum for Mathematics (50 marks), Physics (45 marks), Chemistry (25 marks), and English (20 marks) with CBT question blueprint.']
 };
 
 const TAB_LABELS: Record<TabId, string> = {
@@ -144,12 +131,8 @@ export default function App({ initialTab = 'predictor', isHomepage = false }: Ap
   useEffect(() => {
     const isHp = isCurrentHomepage;
     const [tabTitle, tabDesc] = TAB_SEO[activeTab] || TAB_SEO.predictor;
-    const title = isHp
-      ? 'IOE Admission Hub — TU IOE Entrance Portal & Guide'
-      : tabTitle;
-    const description = isHp
-      ? 'Central TU IOE entrance portal for Nepal. Access official IOE syllabus, 2,040 seat matrix, CBT marks calculator, fee structures, and the IOE Predictor.'
-      : tabDesc;
+    const title = isHp ? SITE_SEO.title : tabTitle;
+    const description = isHp ? SITE_SEO.description : tabDesc;
     const tabUrl = `${SITE_ORIGIN}${isHp ? '/' : (TAB_PATHS[activeTab] || TAB_PATHS.predictor)}`;
     const setMeta = (selector: string, value: string) => {
       const element = document.querySelector(selector);
