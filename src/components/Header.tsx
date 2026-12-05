@@ -26,8 +26,6 @@ const SECONDARY_TABS: NavItem[] = [
   { id: 'affiliated', label: 'Affiliated colleges' },
   { id: 'compare', label: 'Compare disciplines' },
   { id: 'financials', label: 'Fees' },
-  { id: 'checklist', label: 'Checklist' },
-  { id: 'notices', label: 'Official notices' },
   { id: 'profile', label: 'Dipesh Sapkota' }
 ];
 
@@ -54,9 +52,7 @@ const NAV_GROUPS: NavGroup[] = [
     title: 'Counseling',
     items: [
       { id: 'priority', label: 'Priority optimizer' },
-      { id: 'guide', label: 'Counseling handbook' },
-      { id: 'checklist', label: 'Checklist' },
-      { id: 'notices', label: 'Official notices' }
+      { id: 'guide', label: 'Counseling handbook' }
     ]
   },
   {

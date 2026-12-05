@@ -20,9 +20,7 @@ const SITE_LINKS: [string, [string, string][]][] = [
   ]],
   ['Counseling', [
     ['/priority/', 'IOE priority optimizer'],
-    ['/guide/', 'IOE admission guide'],
-    ['/checklist/', 'Admission checklist'],
-    ['/notices/', 'Official notices']
+    ['/guide/', 'IOE admission guide']
   ]],
   ['About', [
     ['/', 'IOE Admission Hub home'],

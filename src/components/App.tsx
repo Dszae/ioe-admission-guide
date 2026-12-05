@@ -5,9 +5,7 @@ import RankPredictor from './RankPredictor';
 import Faq from './common/Faq';
 
 const CampusExplorer = lazy(() => import('./CampusExplorer'));
-const NoticeTracker = lazy(() => import('./NoticeTracker'));
 const PriorityGenerator = lazy(() => import('./PriorityGenerator'));
-const StudentChecklist = lazy(() => import('./StudentChecklist'));
 const CBTCalculator = lazy(() => import('./CBTCalculator'));
 const ScoreEstimator = lazy(() => import('./ScoreEstimator'));
 const AdmissionGuide = lazy(() => import('./AdmissionGuide'));
@@ -26,8 +24,6 @@ export type TabId =
   | 'compare'
   | 'priority'
   | 'guide'
-  | 'checklist'
-  | 'notices'
   | 'financials'
   | 'syllabus';
 
@@ -43,8 +39,6 @@ const TAB_PATHS: Record<TabId, string> = {
   compare: '/compare/',
   priority: '/priority/',
   guide: '/guide/',
-  checklist: '/checklist/',
-  notices: '/notices/',
   financials: '/financials/',
   syllabus: '/syllabus/'
 };
@@ -59,8 +53,6 @@ const TAB_SEO: Record<TabId, [string, string]> = {
   compare: ['Compare IOE Engineering Disciplines & Career Scope | IOE Admission Hub', 'Compare IOE engineering discipline focus areas, curriculum overlap, and industry career directions on IOE Admission Hub.'],
   priority: ['IOE Priority Form Optimizer & Counseling Strategy | IOE Admission Hub', 'Build an algorithmic Reach, Target, and Safety IOE counseling preference sequence using historical cutoff data on IOE Admission Hub.'],
   guide: ['IOE Admission Guide & Counseling Handbook (2083/084) | IOE Admission Hub', 'Comprehensive IOE counseling handbook: merit-list rounds, auto-upgrade rules, physical document verification, and affirmative action quotas.'],
-  checklist: ['IOE Admission Checklist & Document Verification | IOE Admission Hub', 'Track the complete IOE admission process from CBT registration through document verification with an interactive checklist.'],
-  notices: ['IOE Admission Notices, Quota Circulars & Merit Lists | IOE Admission Hub', 'Browse authentic and source-linked IOE entrance and admission notices, circulars, and campus merit lists.'],
   financials: ['IOE Fee Structure & 4-Year Tuition Cost (Regular vs Full Fee) | IOE Admission Hub', 'Compare 4-year tuition costs between IOE Regular and Full Fee schemes, hostel expenses, and living cost estimates on IOE Admission Hub.'],
   syllabus: ['IOE Syllabus — Official IOE Entrance Examination Syllabus & Blueprint | IOE Admission Hub', 'Official IOE syllabus: Complete chapter-wise curriculum for Mathematics (50 marks), Physics (45 marks), Chemistry (25 marks), and English (20 marks) with CBT question blueprint.']
 };
@@ -75,8 +67,6 @@ const TAB_LABELS: Record<TabId, string> = {
   compare: 'Compare Disciplines',
   priority: 'Priority Optimizer',
   guide: 'Admission Guide',
-  checklist: 'Admission Checklist',
-  notices: 'Admission Notices',
   financials: 'Fees and Living Costs',
   syllabus: 'Entrance Syllabus'
 };
@@ -110,7 +100,7 @@ export default function App({ initialTab = 'predictor', isHomepage = false }: Ap
           'predictor', 'profile', 'calculator', 'estimator', 
           'campuses', 'affiliated', 'compare', 
           'priority', 
-          'guide', 'checklist', 'notices', 'financials', 'syllabus'
+          'guide', 'financials', 'syllabus'
         ];
         if (tabParam && validTabs.includes(tabParam)) {
           return tabParam;
@@ -315,9 +305,7 @@ export default function App({ initialTab = 'predictor', isHomepage = false }: Ap
           <div className="py-24 flex items-center justify-center text-sm text-slate-500">Loading…</div>
         }>
           {activeTab === 'campuses' && <CampusExplorer isDark={isDark} onNavigateTab={setActiveTab} />}
-          {activeTab === 'notices' && <NoticeTracker isDark={isDark} />}
           {activeTab === 'priority' && <PriorityGenerator isDark={isDark} onNavigateTab={setActiveTab} />}
-          {activeTab === 'checklist' && <StudentChecklist isDark={isDark} />}
           {activeTab === 'calculator' && <CBTCalculator isDark={isDark} onSendToEstimator={handleSendToEstimator} onNavigateTab={setActiveTab} />}
           {activeTab === 'estimator' && <ScoreEstimator isDark={isDark} initialScore={estimatorPreScore} />}
           {activeTab === 'guide' && <AdmissionGuide isDark={isDark} />}

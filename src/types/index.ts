@@ -101,28 +101,6 @@ export interface OfficialPortal {
   authority: string;
 }
 
-export interface ChecklistItem {
-  id: string;
-  phase: string;
-  title: string;
-  description: string;
-  portalLink: string;
-  requiredDocs: string[];
-}
-
-export interface NoticeItem {
-  id: string;
-  title: string;
-  academicYear: string;
-  publishedDate: string;
-  category: string;
-  authority: string;
-  status: string;
-  sourceUrl: string;
-  summary: string;
-  isImportant: boolean;
-}
-
 // Calculation result types
 export interface DetailedCbtScoreResult {
   score1: number;
