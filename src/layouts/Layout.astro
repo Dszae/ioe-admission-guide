@@ -660,14 +660,10 @@ if (isSyllabus) {
     <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM summary" />
     <link rel="alternate" type="text/plain" href="/llms-full.txt" title="Full context for AI agents" />
 
-    <!-- Google Fonts: IBM Plex Sans & IBM Plex Mono (non-render-blocking with preload) -->
+    <!-- Google Fonts: IBM Plex Sans & IBM Plex Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all'" />
-    <noscript>
-      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" />
-    </noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" />
 
     <title>{title}</title>
     <meta name="title" content={title} />
@@ -707,7 +703,7 @@ if (isSyllabus) {
     <meta property="twitter:image" content={isProfile ? `${site}/dipesh-sapkota-profile.webp` : `${site}/og-image.png`} />
     <meta property="twitter:image:alt" content={isProfile ? "Dipesh Sapkota — Creator of IOE Admission Hub" : "IOE Admission Hub by Dipesh Sapkota"} />
 
-    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />
   </head>
   <body class="bg-white text-slate-900 font-sans min-h-screen">
     <slot />

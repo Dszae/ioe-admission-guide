@@ -12,6 +12,20 @@ dist
 dist-ssr
 *.local
 
+# Environment files & credentials
+.env
+.env.*
+!.env.example
+.dev.vars
+*.pem
+*.key
+
+# Astro & local working directories
+.astro/
+docs/tcioe-admission-lists-2083/
+.claude/
+deploy-prompt.md
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

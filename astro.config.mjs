@@ -27,5 +27,25 @@ export default defineConfig({
   output: 'static',
   build: {
     format: 'directory'
+  },
+  security: {
+    csp: {
+      algorithm: 'SHA-256',
+      directives: [
+        "default-src 'self'",
+        "font-src 'self' https://fonts.gstatic.com",
+        "img-src 'self' data:",
+        "connect-src 'self' https://cloudflareinsights.com",
+        "object-src 'none'",
+        "base-uri 'self'",
+        "form-action 'self'"
+      ],
+      scriptDirective: {
+        resources: ["'self'", 'https://static.cloudflareinsights.com']
+      },
+      styleDirective: {
+        resources: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com']
+      }
+    }
   }
 });

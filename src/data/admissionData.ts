@@ -944,7 +944,7 @@ export const OFFICIAL_PORTALS: OfficialPortal[] = [
   { name: "Pulchowk Campus Admission Portal", url: "https://admission.pcampus.edu.np/", type: "Constituent Campus Portal", authority: "Lalitpur" },
   { name: "Thapathali Campus Admission Portal", url: "https://admission.tcioe.edu.np", type: "Constituent Campus Portal", authority: "Kathmandu" },
   { name: "Pashchimanchal Campus (WRC) Admission Portal", url: "https://admission.ioepas.edu.np/", type: "Constituent Campus Portal", authority: "Pokhara" },
-  { name: "Purwanchal Campus (ERC) Admission Portal", url: "http://ioepc.edu.np/", type: "Constituent Campus Portal", authority: "Dharan" },
+  { name: "Purwanchal Campus (ERC) Admission Portal", url: "https://ioepc.edu.np/", type: "Constituent Campus Portal", authority: "Dharan" },
   { name: "Chitwan Engineering Campus Admission Portal", url: "https://admission.ioecc.edu.np/", type: "Constituent Campus Portal", authority: "Chitwan" }
 ];
 

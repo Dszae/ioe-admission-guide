@@ -3,7 +3,7 @@ import { join, normalize } from 'node:path';
 
 const origin = process.env.AUDIT_URL;
 const dist = join(process.cwd(), 'dist');
-const routes = ['/', '/profile/', '/predictor/', '/campuses/', '/calculator/', '/estimator/', '/priority/', '/guide/', '/checklist/', '/notices/', '/affiliated/', '/compare/', '/financials/'];
+const routes = ['/', '/profile/', '/predictor/', '/syllabus/', '/campuses/', '/calculator/', '/estimator/', '/priority/', '/guide/', '/affiliated/', '/compare/', '/financials/'];
 let failures = 0;
 const fail = (message) => { failures += 1; console.error(`FAIL ${message}`); };
 const pass = (message) => console.log(`PASS ${message}`);
