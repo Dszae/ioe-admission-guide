@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { CAMPUS_DETAILS, CAMPUS_SEATS, ALL_PROGRAMS, CAMPUS_NAMES } from '../data/admissionData';
+import { CAMPUS_DETAILS, CAMPUS_SEATS, CAMPUS_NAMES } from '../data/admissionData';
 import InfoDisclaimer from './common/InfoDisclaimer';
 import RelatedTools from './common/RelatedTools';
+import { PageHeader, Stat, Tabs, field, h2 } from './common/ui';
 import type { TabId } from './App';
 import type { CampusKey } from '../types';
 
@@ -10,202 +11,118 @@ export interface CampusExplorerProps {
   onNavigateTab?: (tab: TabId) => void;
 }
 
-export default function CampusExplorer({ isDark = false, onNavigateTab }: CampusExplorerProps) {
+export default function CampusExplorer({ onNavigateTab }: CampusExplorerProps) {
   const [selectedCampus, setSelectedCampus] = useState<CampusKey>('Pulchowk');
   const [searchQuery, setSearchQuery] = useState('');
-  const [programFilter, setProgramFilter] = useState('All');
 
   const campus = CAMPUS_DETAILS[selectedCampus];
   const seats = CAMPUS_SEATS[selectedCampus] || [];
-
-  const filteredSeats = seats.filter(item => {
-    const matchesSearch = item.program.toLowerCase().includes(searchQuery.toLowerCase());
-    const matchesProgram = programFilter === 'All' || item.program === programFilter;
-    return matchesSearch && matchesProgram;
-  });
+  const filteredSeats = seats.filter(item => item.program.toLowerCase().includes(searchQuery.toLowerCase()));
 
   const totalRegular = seats.reduce((acc, curr) => acc + curr.regular, 0);
   const totalFullFee = seats.reduce((acc, curr) => acc + curr.fullFee, 0);
 
   return (
     <div className="animate-fadeIn">
-      
-      <header className="mb-10 max-w-3xl">
-        <h1 className="text-3xl sm:text-4xl font-semibold text-slate-900 leading-tight tracking-[-0.01em] print:text-black">Constituent campuses and seat matrix</h1>
-        <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">Seats, programs and campus details for the 5 constituent IOE campuses, 2,040 seats in total.</p>
-      </header>
+      <PageHeader title="Constituent campuses and seat matrix">
+        Seats, programs and campus details for the 5 constituent IOE campuses, 2,040 seats in total.
+      </PageHeader>
 
-      {/* Campus Selector Pills */}
-      <div className="flex gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-1 mb-5" role="tablist" aria-label="Campus Selection">
-        {(Object.keys(CAMPUS_DETAILS) as CampusKey[]).map((cKey) => {
-          const isSelected = selectedCampus === cKey;
-          return (
-            <button
-              key={cKey}
-              role="tab"
-              aria-selected={isSelected}
-              onClick={() => setSelectedCampus(cKey)}
-              className={`px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors border shrink-0 min-h-[38px] ${
-                isSelected
-                  ? 'bg-blue-600 text-white border-blue-600 shadow-2xs'
-                  : 'bg-white border-slate-200 text-slate-700 hover:border-slate-300 '
-              }`}
-            >
-              {CAMPUS_NAMES[cKey]}
-            </button>
-          );
-        })}
-      </div>
+      <Tabs
+        label="Campus"
+        value={selectedCampus}
+        onChange={(c) => { setSelectedCampus(c); setSearchQuery(''); }}
+        options={(Object.keys(CAMPUS_DETAILS) as CampusKey[]).map(c => [c, CAMPUS_NAMES[c]] as const)}
+      />
 
-      {/* Selected Campus Overview Card */}
       {campus && (
-        <div className="p-4 sm:p-6 rounded-xl border border-slate-200 bg-slate-50 mb-6">
-          <div className="flex flex-col sm:flex-row justify-between items-start gap-3 sm:gap-4 mb-3">
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="text-xs sm:text-xs font-medium px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200/60">
-                  {campus.type} • Est. {campus.established}
-                </span>
-              </div>
-              <h3 className="text-sm sm:text-lg font-semibold text-slate-900 mt-1.5">
-                {campus.fullName}
-              </h3>
-              <p className="text-xs text-slate-500 mt-0.5 flex items-center gap-1">
-                <svg className="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                </svg>
-                <span>{campus.location} ({campus.district} District)</span>
+        <section className="mt-8 grid lg:grid-cols-[minmax(0,1fr)_320px] gap-x-12 gap-y-8" aria-label={campus.fullName}>
+          <div className="min-w-0">
+            <h2 className={h2}>{campus.fullName}</h2>
+            <p className="mt-1 text-sm text-slate-500">
+              {campus.type}
+              <span className="mx-2 text-slate-300">·</span>
+              Est. <span className="font-mono">{campus.established}</span>
+              <span className="mx-2 text-slate-300">·</span>
+              {campus.location}, {campus.district} district
+            </p>
+            <p className="mt-4 text-[15px] text-slate-700 leading-relaxed max-w-prose">{campus.description}</p>
+            {campus.facilities && campus.facilities.length > 0 && (
+              <p className="mt-4 text-sm text-slate-500 max-w-prose">
+                Facilities: {campus.facilities.join(', ')}
               </p>
-            </div>
-
-            <div className="flex items-center gap-2 self-start sm:self-auto">
-              <a
-                href={campus.website}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-medium hover:bg-slate-50 transition-colors inline-flex items-center gap-1 shadow-2xs"
-              >
-                <span>Campus Portal</span>
-                <svg className="w-3 h-3 opacity-60" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                </svg>
-              </a>
-            </div>
+            )}
+            <a
+              href={campus.website}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-block text-sm font-medium text-ink hover:text-ink-hover transition-colors"
+            >
+              Campus website <span aria-hidden="true">↗</span>
+            </a>
           </div>
 
-          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
-            {campus.description}
-          </p>
-
-          {/* Quick Stats Grid */}
-          <div className="grid grid-cols-3 gap-2 sm:gap-3 p-3 sm:p-3.5 rounded-xl bg-white border border-slate-200/80 text-center shadow-2xs">
-            <div>
-              <p className="text-xs sm:text-xs font-medium text-slate-500">Regular Seats</p>
-              <p className="text-base sm:text-xl font-mono font-semibold text-slate-900 mt-0.5">{totalRegular}</p>
-            </div>
-            <div>
-              <p className="text-xs sm:text-xs font-medium text-slate-500">Full Fee Seats</p>
-              <p className="text-base sm:text-xl font-mono font-semibold text-slate-900 mt-0.5">{totalFullFee}</p>
-            </div>
-            <div>
-              <p className="text-xs sm:text-xs font-medium text-slate-500">Total Intake</p>
-              <p className="text-base sm:text-xl font-mono font-semibold text-blue-600 mt-0.5">{campus.totalSeats}</p>
-            </div>
-          </div>
-
-          {/* Campus Facilities */}
-          {campus.facilities && campus.facilities.length > 0 && (
-            <div className="mt-3.5 flex flex-wrap gap-1.5 items-center">
-              <span className="text-xs text-slate-500 mr-1">Facilities:</span>
-              {campus.facilities.map((fac, idx) => (
-                <span key={idx} className="text-xs px-2 py-0.5 rounded-md bg-white border border-slate-200/60 text-slate-700">
-                  {fac}
-                </span>
-              ))}
-            </div>
-          )}
-        </div>
+          <dl className="grid grid-cols-3 lg:grid-cols-1 gap-6 lg:gap-5 lg:pl-8 lg:border-l border-slate-200 self-start">
+            <Stat label="Regular seats" value={totalRegular} />
+            <Stat label="Full fee seats" value={totalFullFee} />
+            <Stat label="Total intake" value={campus.totalSeats} />
+          </dl>
+        </section>
       )}
 
-      {/* Program Search & Filter Controls */}
-      <div className="flex flex-col sm:flex-row gap-2.5 sm:gap-3 mb-4">
-        <div className="flex-1">
-          <label htmlFor="search-program" className="sr-only">Search engineering programs</label>
-          <input
-            id="search-program"
-            type="search"
-            placeholder="Filter programs (e.g. Civil, Computer, Electrical)..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-2xs"
-          />
+      <section className="mt-12" aria-labelledby="seats-heading">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <h2 id="seats-heading" className={h2}>Seats by program</h2>
+          <div className="w-full sm:w-64">
+            <label htmlFor="search-program" className="sr-only">Filter programs</label>
+            <input
+              id="search-program"
+              type="search"
+              placeholder="Filter programs"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className={field.input}
+            />
+          </div>
         </div>
-        <div className="w-full sm:w-56">
-          <label htmlFor="filter-program" className="sr-only">Filter by specific program</label>
-          <select
-            id="filter-program"
-            value={programFilter}
-            onChange={(e) => setProgramFilter(e.target.value)}
-            className="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm text-slate-900 cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-2xs"
-          >
-            <option value="All">All Disciplines</option>
-            {ALL_PROGRAMS.map(prog => (
-              <option key={prog} value={prog}>{prog}</option>
-            ))}
-          </select>
-        </div>
-      </div>
 
-      {/* Verified Seat Matrix Table with horizontal scroll container */}
-      <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-2xs">
-        <table className="w-full text-left text-xs sm:text-sm min-w-[440px]">
-          <thead>
-            <tr className="border-b border-slate-200 bg-slate-50 text-slate-600 font-semibold text-xs">
-              <th scope="col" className="p-3 sm:p-3.5">Engineering Discipline</th>
-              <th scope="col" className="p-3 sm:p-3.5 text-center">Regular (Subsidized)</th>
-              <th scope="col" className="p-3 sm:p-3.5 text-center">Full Fee (Paying)</th>
-              <th scope="col" className="p-3 sm:p-3.5 text-right">Total Intake</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-slate-100">
-            {filteredSeats.length > 0 ? (
-              filteredSeats.map((item, idx) => (
-                <tr key={idx} className="hover:bg-slate-50/60 transition-colors">
-                  <td className="p-3 sm:p-3.5 font-medium text-slate-900">
-                    {item.program}
-                  </td>
-                  <td className="p-3 sm:p-3.5 text-center font-mono font-medium text-slate-700">
-                    {item.regular}
-                  </td>
-                  <td className="p-3 sm:p-3.5 text-center font-mono font-medium text-slate-700">
-                    {item.fullFee}
-                  </td>
-                  <td className="p-3 sm:p-3.5 text-right font-mono font-semibold text-slate-900">
-                    {item.total}
+        <div className="mt-4 overflow-x-auto">
+          <table className="w-full text-sm min-w-[440px]">
+            <thead>
+              <tr className="text-left text-slate-500 border-b-2 border-slate-900">
+                <th scope="col" className="py-2 pr-4 font-normal">Program</th>
+                <th scope="col" className="py-2 px-4 font-normal text-right">Regular</th>
+                <th scope="col" className="py-2 px-4 font-normal text-right">Full fee</th>
+                <th scope="col" className="py-2 pl-4 font-normal text-right">Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              {filteredSeats.map((item) => (
+                <tr key={item.program} className="border-b border-slate-200">
+                  <td className="py-3 pr-4 text-slate-900">{item.program}</td>
+                  <td className="py-3 px-4 text-right font-mono text-slate-700">{item.regular}</td>
+                  <td className="py-3 px-4 text-right font-mono text-slate-700">{item.fullFee}</td>
+                  <td className="py-3 pl-4 text-right font-mono text-slate-900">{item.total}</td>
+                </tr>
+              ))}
+              {filteredSeats.length === 0 && (
+                <tr>
+                  <td colSpan={4} className="py-6 text-slate-500">
+                    No program matches “{searchQuery}” at {CAMPUS_NAMES[selectedCampus]}.
                   </td>
                 </tr>
-              ))
-            ) : (
-              <tr>
-                <td colSpan={4} className="p-6 text-center text-slate-500 text-xs">
-                  No programs found matching "{searchQuery}" at {CAMPUS_NAMES[selectedCampus]}.
-                </td>
-              </tr>
-            )}
-          </tbody>
-        </table>
-      </div>
+              )}
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-      {/* Internal Sitelinks */}
       <RelatedTools onNavigate={onNavigateTab} items={[['predictor', 'Rank predictor'], ['priority', 'Priority optimizer']]} />
 
       <InfoDisclaimer
-        isDark={isDark}
-        title="Verified Seat Allocation Notice"
-        text="Seat figures are strictly verified against official IOE Admission Guidelines. Regular seats represent government-subsidized positions, while Full Fee seats require standard tuition installments. Quota reservations (such as Female Quota, Janajati, Dalit, and Remote Districts) are distributed internally within each program's allocated capacity."
+        title="About the seat numbers"
+        text="Seat figures come from the official IOE admission guidelines. Regular seats are government subsidized; full fee seats pay the standard tuition in installments. Quota seats (female, Janajati, Dalit, remote districts and others) come out of each program's total, not on top of it."
       />
-
     </div>
   );
 }

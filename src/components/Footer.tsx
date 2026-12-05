@@ -53,10 +53,10 @@ function PortalList({ title, portals }: { title: string; portals: typeof OFFICIA
               className="group py-3 flex items-start justify-between gap-3"
             >
               <span className="min-w-0">
-                <span className="block text-sm font-medium text-slate-800 group-hover:text-blue-700 transition-colors">{portal.name}</span>
+                <span className="block text-sm font-medium text-slate-800 group-hover:text-ink transition-colors">{portal.name}</span>
                 <span className="block mt-0.5 text-xs text-slate-500">{portal.authority}</span>
               </span>
-              <svg className="w-4 h-4 mt-0.5 text-slate-400 group-hover:text-blue-700 shrink-0 transition-colors" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="w-4 h-4 mt-0.5 text-slate-400 group-hover:text-ink shrink-0 transition-colors" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M7 17L17 7M9 7h8v8" />
               </svg>
             </a>
@@ -74,7 +74,7 @@ export default function Footer({ showOfficialPortals = false }: FooterProps) {
 
         {showOfficialPortals && (
           <section aria-labelledby="portals-heading" className="mb-12 space-y-8">
-            <h2 id="portals-heading" className="text-base font-semibold text-slate-900">Official IOE portals</h2>
+            <h2 id="portals-heading" className="text-base font-medium text-slate-900">Official IOE portals</h2>
             <PortalList title="Central and examination" portals={OFFICIAL_PORTALS.slice(0, 5)} />
             <PortalList title="Campus admission" portals={OFFICIAL_PORTALS.slice(5)} />
           </section>

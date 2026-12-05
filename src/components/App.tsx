@@ -189,7 +189,7 @@ export default function App({ initialTab = 'predictor', isHomepage = false }: Ap
     setActiveTab('estimator');
   };
 
-  const linkClass = 'text-blue-700 underline underline-offset-2 hover:text-blue-900';
+  const linkClass = 'text-ink underline underline-offset-2 decoration-ink/30 hover:decoration-ink';
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-slate-900 font-sans print:text-black">
@@ -222,7 +222,7 @@ export default function App({ initialTab = 'predictor', isHomepage = false }: Ap
                 className="w-[88px] h-[88px] rounded-2xl object-cover border border-slate-200 shrink-0"
               />
               <div className="min-w-0">
-                <h1 className="text-3xl sm:text-4xl font-semibold text-slate-900 leading-tight tracking-[-0.01em]">Dipesh Sapkota</h1>
+                <h1 className="text-3xl sm:text-4xl font-medium text-slate-900 leading-tight tracking-[-0.015em]">Dipesh Sapkota</h1>
                 <p className="mt-2 text-base text-slate-600">Software developer and creator of IOE Predictor (IOE Admission Hub)</p>
                 <p className="mt-1 text-sm text-slate-500">Kathmandu, Nepal</p>
               </div>
@@ -239,13 +239,13 @@ export default function App({ initialTab = 'predictor', isHomepage = false }: Ap
                 ['ORCID', 'https://orcid.org/0009-0001-7595-5114', 'noopener noreferrer me']
               ] as const).map(([label, href, rel]) => (
                 <li key={label}>
-                  <a href={href} target="_blank" rel={rel} className="font-medium text-slate-700 hover:text-blue-700 transition-colors">{label}</a>
+                  <a href={href} target="_blank" rel={rel} className="font-medium text-slate-700 hover:text-ink transition-colors">{label}</a>
                 </li>
               ))}
             </ul>
 
             <section className="mt-12 space-y-4 text-[15px] text-slate-700 leading-relaxed" aria-labelledby="about-heading">
-              <h2 id="about-heading" className="text-lg font-semibold text-slate-900">Why I built IOE Predictor</h2>
+              <h2 id="about-heading" className="text-lg font-medium text-slate-900">Why I built IOE Predictor</h2>
               <p>
                 I'm Dipesh Sapkota, a software developer in Kathmandu. I built and maintain IOE Predictor (also called IOE Admission Hub), a free site for students sitting the Institute of Engineering entrance exam at Tribhuvan University.
               </p>
@@ -284,7 +284,7 @@ export default function App({ initialTab = 'predictor', isHomepage = false }: Ap
             />
 
             <section className="mt-16" aria-labelledby="tools-heading">
-              <h2 id="tools-heading" className="text-lg font-semibold text-slate-900 mb-4">Tools on this site</h2>
+              <h2 id="tools-heading" className="text-lg font-medium text-slate-900 mb-4">Tools on this site</h2>
               <ul className="border-t border-slate-200">
                 {([
                   ['predictor', 'IOE Predictor', 'Your merit rank against past closing ranks'],
@@ -301,10 +301,10 @@ export default function App({ initialTab = 'predictor', isHomepage = false }: Ap
                       className="group py-4 flex items-baseline justify-between gap-4"
                     >
                       <span>
-                        <span className="block text-[15px] font-medium text-slate-900 group-hover:text-blue-700 transition-colors">{label}</span>
+                        <span className="block text-[15px] font-medium text-slate-900 group-hover:text-ink transition-colors">{label}</span>
                         <span className="block mt-0.5 text-sm text-slate-500">{desc}</span>
                       </span>
-                      <span aria-hidden="true" className="text-slate-400 group-hover:text-blue-700 transition-colors">→</span>
+                      <span aria-hidden="true" className="text-slate-400 group-hover:text-ink transition-colors">→</span>
                     </a>
                   </li>
                 ))}

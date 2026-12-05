@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { ADMISSION_CHECKLIST_ITEMS } from '../data/checklistData';
 import InfoDisclaimer from './common/InfoDisclaimer';
+import { PageHeader, btn } from './common/ui';
 
 const STORAGE_KEY = 'ioe_admission_hub_checklist_v1';
 
@@ -8,7 +9,18 @@ export interface StudentChecklistProps {
   isDark?: boolean;
 }
 
-export default function StudentChecklist({ isDark = false }: StudentChecklistProps) {
+// Steps grouped by phase, keeping their order and overall number
+const PHASES = ADMISSION_CHECKLIST_ITEMS.reduce<{ phase: string; items: { item: typeof ADMISSION_CHECKLIST_ITEMS[number]; n: number }[] }[]>(
+  (groups, item, i) => {
+    const last = groups[groups.length - 1];
+    if (last && last.phase === item.phase) last.items.push({ item, n: i + 1 });
+    else groups.push({ phase: item.phase, items: [{ item, n: i + 1 }] });
+    return groups;
+  },
+  []
+);
+
+export default function StudentChecklist(_props: StudentChecklistProps) {
   const [completedSteps, setCompletedSteps] = useState<Record<string, boolean>>(() => {
     if (typeof window !== 'undefined') {
       try {
@@ -30,122 +42,86 @@ export default function StudentChecklist({ isDark = false }: StudentChecklistPro
   }, [completedSteps]);
 
   const toggleStep = (stepId: string) => {
-    setCompletedSteps(prev => ({
-      ...prev,
-      [stepId]: !prev[stepId]
-    }));
+    setCompletedSteps(prev => ({ ...prev, [stepId]: !prev[stepId] }));
   };
 
   const resetAll = () => {
-    if (window.confirm("Are you sure you want to reset your checklist progress?")) {
+    if (window.confirm('Clear all ticked steps?')) {
       setCompletedSteps({});
     }
   };
 
   const totalSteps = ADMISSION_CHECKLIST_ITEMS.length;
-  const completedCount = Object.values(completedSteps).filter(Boolean).length;
+  const completedCount = ADMISSION_CHECKLIST_ITEMS.filter(i => completedSteps[i.id]).length;
   const progressPercent = Math.round((completedCount / totalSteps) * 100);
 
   return (
-    <div className="animate-fadeIn">
-      
-      <header className="mb-10 max-w-3xl">
-        <h1 className="text-3xl sm:text-4xl font-semibold text-slate-900 leading-tight tracking-[-0.01em] print:text-black">Admission checklist</h1>
-        <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">Track each step from the entrance application to campus enrollment. Your progress is saved on this device only.</p>
-        <button type="button" onClick={resetAll} className="mt-3 text-sm text-slate-500 underline underline-offset-2 hover:text-slate-900 transition-colors">Reset progress</button>
-      </header>
+    <div className="animate-fadeIn max-w-3xl">
+      <PageHeader title="Admission checklist">
+        Track each step from the entrance application to campus enrollment. Your progress is saved on this device only.
+      </PageHeader>
 
-      {/* Progress Bar Card */}
-      <div className="p-4 sm:p-5 rounded-xl border border-slate-200 bg-white shadow-2xs mb-6">
-        <div className="flex justify-between items-center mb-2 text-xs font-semibold">
-          <span className="text-slate-700">Admission Readiness Progress</span>
-          <span className="text-blue-600 font-mono">{completedCount} of {totalSteps} Completed ({progressPercent}%)</span>
-        </div>
-        <div className="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
-          <div 
-            className="h-full bg-blue-600 transition-colors duration-300 ease-out rounded-full"
-            style={{ width: `${progressPercent}%` }}
-          />
-        </div>
+      <div className="flex items-end justify-between gap-4">
+        <p className="text-sm text-slate-600">
+          <span className="font-mono text-slate-900">{completedCount}</span> of <span className="font-mono">{totalSteps}</span> steps done
+        </p>
+        {completedCount > 0 && (
+          <button type="button" onClick={resetAll} className={`${btn.quiet} -mr-3 print:hidden`}>Reset</button>
+        )}
+      </div>
+      <div
+        className="mt-3 h-1 rounded-full bg-slate-200 overflow-hidden"
+        role="progressbar"
+        aria-label="Checklist progress"
+        aria-valuenow={progressPercent}
+        aria-valuemin={0}
+        aria-valuemax={100}
+      >
+        <div className="h-full bg-ink origin-left transition-transform duration-300" style={{ transform: `scaleX(${progressPercent / 100})` }} />
       </div>
 
-      {/* Checklist Steps */}
-      <div className="space-y-3">
-        {ADMISSION_CHECKLIST_ITEMS.map((item, index) => {
-          const isDone = !!completedSteps[item.id];
-          return (
-            <div
-              key={item.id}
-              onClick={() => toggleStep(item.id)}
-              className={`p-3.5 sm:p-4 rounded-xl border transition-colors cursor-pointer ${
-                isDone
-                  ? isDark 
-                    ? 'bg-emerald-950/20 border-emerald-900/40 opacity-80' 
-                    : 'bg-emerald-50/60 border-emerald-200'
-                  : 'bg-white border-slate-200 hover:border-slate-300 shadow-2xs'
-              }`}
-            >
-              <div className="flex items-start gap-3">
-                
-                <input
-                  id={`chk-${item.id}`}
-                  type="checkbox"
-                  checked={isDone}
-                  onChange={(e) => {
-                    e.stopPropagation();
-                    toggleStep(item.id);
-                  }}
-                  className="w-4 h-4 mt-1 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer flex-shrink-0"
-                />
-
-                <div className="flex-1 min-w-0">
-                  <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
-                    <span className="text-xs font-medium text-slate-500">
-                      Step {index + 1} • {item.phase}
-                    </span>
-                  </div>
-
-                  <label
-                    htmlFor={`chk-${item.id}`}
-                    onClick={(e) => e.stopPropagation()}
-                    className={`text-xs sm:text-sm font-semibold cursor-pointer block leading-snug ${
-                      isDone 
-                        ? 'line-through text-slate-500 ' 
-                        : 'text-slate-900 '
-                    }`}
-                  >
-                    {item.title}
-                  </label>
-
-                  <p className="text-xs text-slate-600 leading-relaxed mt-1">
-                    {item.description}
-                  </p>
-
-                  {item.requiredDocs && item.requiredDocs.length > 0 && (
-                    <div className="mt-2.5 pt-2 border-t border-slate-100 flex flex-wrap items-center gap-1.5 text-xs">
-                      <span className="text-slate-500 font-medium">Required:</span>
-                      {item.requiredDocs.map((doc, dIdx) => (
-                        <span key={dIdx} className="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">
-                          {doc}
+      {PHASES.map(({ phase, items }) => (
+        <section key={phase} className="mt-10" aria-label={phase}>
+          <h2 className="text-sm text-slate-500 pb-2 border-b border-slate-200">{phase}</h2>
+          <ul>
+            {items.map(({ item, n }) => {
+              const isDone = !!completedSteps[item.id];
+              return (
+                <li key={item.id} className="border-b border-slate-200">
+                  <label htmlFor={`chk-${item.id}`} className="py-5 flex items-start gap-4 cursor-pointer group">
+                    <input
+                      id={`chk-${item.id}`}
+                      type="checkbox"
+                      checked={isDone}
+                      onChange={() => toggleStep(item.id)}
+                      className="w-4 h-4 mt-1 shrink-0 accent-ink cursor-pointer"
+                    />
+                    <span className="flex-1 min-w-0">
+                      <span className={`block text-[15px] font-medium leading-snug transition-colors ${isDone ? 'text-slate-400 line-through decoration-slate-300' : 'text-slate-900 group-hover:text-ink'}`}>
+                        {item.title}
+                      </span>
+                      <span className={`mt-1 block text-sm leading-relaxed ${isDone ? 'text-slate-400' : 'text-slate-600'}`}>
+                        {item.description}
+                      </span>
+                      {item.requiredDocs && item.requiredDocs.length > 0 && !isDone && (
+                        <span className="mt-2 block text-sm text-slate-500">
+                          Bring: {item.requiredDocs.join(', ')}
                         </span>
-                      ))}
-                    </div>
-                  )}
-
-                </div>
-
-              </div>
-            </div>
-          );
-        })}
-      </div>
+                      )}
+                    </span>
+                    <span className="font-mono text-sm text-slate-400 mt-0.5">{String(n).padStart(2, '0')}</span>
+                  </label>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))}
 
       <InfoDisclaimer
-        isDark={isDark}
-        title="Privacy & Storage Notice"
-        text="Your checklist progress is saved exclusively inside your browser's private localStorage. No personal identifier, device data, or progress information is sent to or stored on external servers."
+        title="Where your progress is kept"
+        text="Ticked steps are saved in your browser's localStorage. Nothing about you or your progress is sent to a server."
       />
-
     </div>
   );
 }

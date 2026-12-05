@@ -8,8 +8,16 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Manrope', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
-        mono: ['Plus Jakarta Sans', 'Manrope', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+        sans: ['"IBM Plex Sans"', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+        mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
+      },
+      colors: {
+        // IOE ink blue: the one accent. Primary action, selection and the cutoff line.
+        ink: {
+          DEFAULT: '#1e40af',
+          hover: '#1e3a8a',
+          soft: '#eef2fb',
+        },
       },
     },
   },

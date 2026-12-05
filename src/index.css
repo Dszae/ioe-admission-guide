@@ -5,7 +5,7 @@
 html,
 body,
 #root {
-  font-family: 'Manrope', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'IBM Plex Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -17,10 +17,9 @@ body {
   color-scheme: light;
 }
 
-/* Figures (ranks, marks, fees) read like a printed merit list */
+/* Figures (ranks, marks, fees) line up like a printed merit list */
 .font-mono,
-.font-mono-nums {
-  font-family: 'Plus Jakarta Sans', 'Manrope', system-ui, -apple-system, sans-serif !important;
+.tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
@@ -34,7 +33,7 @@ textarea {
 code,
 pre,
 kbd {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace !important;
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 @layer utilities {
@@ -63,7 +62,7 @@ kbd {
 }
 
 :focus-visible {
-  outline: 2px solid #2563eb;
+  outline: 2px solid #1e40af;
   outline-offset: 2px;
 }
 

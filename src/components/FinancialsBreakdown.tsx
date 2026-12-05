@@ -1,346 +1,139 @@
+import InfoDisclaimer from './common/InfoDisclaimer';
+import { PageHeader, h2, h3 } from './common/ui';
+
 export interface FinancialsBreakdownProps {
   isDark?: boolean;
 }
 
-export default function FinancialsBreakdown({ isDark: _isDark = false }: FinancialsBreakdownProps) {
+// Figures in Nepali rupees from the IOE Booklet 2083. Affiliated colleges set their own fees.
+const COLUMNS = ['Regular', 'Full fee', 'Foreign', 'Affiliated'];
+
+const ROWS: { label: string; note?: string; values: string[]; total?: boolean }[] = [
+  { label: 'Tuition per semester', values: ['2,862', '46,854', '1,34,754', 'Varies by college'] },
+  { label: 'All charges per semester', values: ['6,974', '52,766', '1,47,166', 'Varies by college'] },
+  { label: 'One-time campus fee', values: ['7,295', '1,23,704', '2,73,433', 'About 15,000–35,000'] },
+  { label: 'Refundable deposit', values: ['3,400', '40,000', '1,15,000', 'About 10,000–30,000'] },
+  { label: 'First payment', note: 'Semester 1, one-time fee and deposit', values: ['17,669', '2,16,470', '5,35,599', 'About 2–4 lakh'] },
+  { label: 'Remaining 7 semesters', note: '7 × all charges per semester', values: ['48,818', '3,69,362', '10,30,162', 'Varies by college'] },
+  { label: '4-year fees', note: '8 semesters and one-time fee, no deposit', values: ['63,087', '5,45,832', '14,50,761', 'About 10–16 lakh'] },
+  { label: '4-year living', note: '48 months at about 10,000', values: ['≈ 4,80,000', '≈ 4,80,000', '≈ 4,80,000', '≈ 4,80,000'] },
+  { label: '4-year total', note: 'Fees and living', values: ['≈ 5,43,087', '≈ 10,25,832', '≈ 19,30,761', '≈ 14.8–20.8 lakh'], total: true }
+];
+
+// Four-year totals for the bar comparison, smallest first; affiliated is a range
+const TOTALS = [
+  { label: 'Regular', low: 543087, high: 543087, text: '5,43,087' },
+  { label: 'Full fee', low: 1025832, high: 1025832, text: '10,25,832' },
+  { label: 'Affiliated', low: 1480000, high: 2080000, text: '14.8–20.8 lakh' },
+  { label: 'Foreign', low: 1930761, high: 1930761, text: '19,30,761' }
+];
+const MAX = 2080000;
+
+export default function FinancialsBreakdown(_props: FinancialsBreakdownProps) {
   return (
-    <div className="animate-fadeIn space-y-6">
-      
-      {/* Header */}
-      <header className="mb-10 max-w-3xl">
-        <h1 className="text-3xl sm:text-4xl font-semibold text-slate-900 leading-tight tracking-[-0.01em] print:text-black">Fees and living costs over 4 years</h1>
-        <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">Tuition, one-time charges, refundable deposits, first payments and estimated living costs for each way of enrolling.</p>
-        <p className="mt-3 text-sm text-slate-500">Source: IOE Booklet 2083 (2083/084 intake)</p>
-      </header>
+    <div className="animate-fadeIn">
+      <PageHeader
+        title="Fees and living costs over 4 years"
+        meta={
+          <>
+            Source:{' '}
+            <a href="https://ioe.tu.edu.np/downloads" target="_blank" rel="noopener noreferrer" className="text-ink hover:text-ink-hover transition-colors">
+              IOE Booklet 2083 <span aria-hidden="true">↗</span>
+            </a>{' '}
+            (2083/084 intake)
+          </>
+        }
+      >
+        Tuition, one-time charges, refundable deposits, first payments and estimated living costs for each way of enrolling.
+      </PageHeader>
 
-      {/* 4 Quick Summary Stat Cards */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        
-        {/* Regular */}
-        <div className="p-4 rounded-2xl border border-blue-200 bg-blue-50/40 shadow-2xs flex flex-col justify-between">
-          <div>
-            <div className="flex items-center justify-between gap-1 mb-1.5">
-              <span className="text-xs font-semibold text-blue-700">
-                Regular Subsidized
+      <section aria-labelledby="totals-heading" className="max-w-3xl">
+        <h2 id="totals-heading" className={h2}>Four years, fees and living</h2>
+        <p className="mt-1 text-sm text-slate-500">Nepali rupees, rounded estimates</p>
+        <ul className="mt-6 space-y-4">
+          {TOTALS.map(t => (
+            <li key={t.label} className="grid grid-cols-[88px_minmax(0,1fr)] sm:grid-cols-[96px_minmax(0,1fr)_128px] items-center gap-x-4 gap-y-1">
+              <span className="text-sm text-slate-700">{t.label}</span>
+              <span className="relative h-2 rounded-sm bg-slate-100" aria-hidden="true">
+                <span
+                  className={`absolute inset-y-0 left-0 rounded-sm ${t.label === 'Regular' ? 'bg-ink' : 'bg-slate-400'}`}
+                  style={{ width: `${(t.low / MAX) * 100}%` }}
+                />
+                {t.high > t.low && (
+                  <span
+                    className="absolute inset-y-0 rounded-r-sm bg-slate-300"
+                    style={{ left: `${(t.low / MAX) * 100}%`, width: `${((t.high - t.low) / MAX) * 100}%` }}
+                  />
+                )}
               </span>
-              <span className="text-xs px-1.5 py-0.2 rounded bg-blue-600 text-white font-medium">
-                Govt. Quota
-              </span>
-            </div>
-            <span className="text-xs text-slate-500 block mb-0.5">4-Yr Institutional Dues:</span>
-            <span className="text-base sm:text-lg font-mono font-semibold text-slate-900 block">
-              Rs. 63,087
-            </span>
-          </div>
-          <div className="pt-2 mt-2 border-t border-blue-100 flex justify-between items-center text-xs">
-            <span className="text-slate-500 text-xs">1st Payment:</span>
-            <span className="font-mono font-semibold text-blue-700">Rs. 17,669</span>
-          </div>
-        </div>
+              <span className="col-start-2 sm:col-start-auto font-mono text-sm text-slate-900 sm:text-right">{t.text}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
 
-        {/* Full Fee */}
-        <div className="p-4 rounded-2xl border border-slate-200 bg-white shadow-2xs flex flex-col justify-between">
-          <div>
-            <div className="flex items-center justify-between gap-1 mb-1.5">
-              <span className="text-xs font-semibold text-slate-700">
-                Full Fee Paying
-              </span>
-              <span className="text-xs px-1.5 py-0.2 rounded bg-slate-100 text-slate-700 font-medium">
-                Constituent
-              </span>
-            </div>
-            <span className="text-xs text-slate-500 block mb-0.5">4-Yr Institutional Dues:</span>
-            <span className="text-base sm:text-lg font-mono font-semibold text-slate-900 block">
-              Rs. 5,45,832
-            </span>
-          </div>
-          <div className="pt-2 mt-2 border-t border-slate-100 flex justify-between items-center text-xs">
-            <span className="text-slate-500 text-xs">1st Payment:</span>
-            <span className="font-mono font-semibold text-blue-700">Rs. 2,16,470</span>
-          </div>
-        </div>
-
-        {/* Foreign */}
-        <div className="p-4 rounded-2xl border border-slate-200 bg-white shadow-2xs flex flex-col justify-between">
-          <div>
-            <div className="flex items-center justify-between gap-1 mb-1.5">
-              <span className="text-xs font-semibold text-slate-700">
-                Foreign Students
-              </span>
-              <span className="text-xs px-1.5 py-0.2 rounded bg-slate-100 text-slate-700 font-medium">
-                International
-              </span>
-            </div>
-            <span className="text-xs text-slate-500 block mb-0.5">4-Yr Institutional Dues:</span>
-            <span className="text-base sm:text-lg font-mono font-semibold text-slate-900 block">
-              Rs. 14,50,761
-            </span>
-          </div>
-          <div className="pt-2 mt-2 border-t border-slate-100 flex justify-between items-center text-xs">
-            <span className="text-slate-500 text-xs">1st Payment:</span>
-            <span className="font-mono font-semibold text-blue-700">Rs. 5,35,599</span>
-          </div>
-        </div>
-
-        {/* Affiliated */}
-        <div className="p-4 rounded-2xl border border-slate-200 bg-white shadow-2xs flex flex-col justify-between">
-          <div>
-            <div className="flex items-center justify-between gap-1 mb-1.5">
-              <span className="text-xs font-semibold text-slate-700">
-                Affiliated Private
-              </span>
-              <span className="text-xs px-1.5 py-0.2 rounded bg-slate-100 text-slate-700 font-medium">
-                10 Colleges
-              </span>
-            </div>
-            <span className="text-xs text-slate-500 block mb-0.5">4-Yr Academic Tuition:</span>
-            <span className="text-base sm:text-lg font-mono font-semibold text-slate-900 block">
-              ≈ NPR 10L–16L
-            </span>
-          </div>
-          <div className="pt-2 mt-2 border-t border-slate-100 flex justify-between items-center text-xs">
-            <span className="text-slate-500 text-xs">1st Payment:</span>
-            <span className="font-mono font-medium text-slate-700">~NPR 2L–4L</span>
-          </div>
-        </div>
-
-      </div>
-
-      {/* Main Side-by-Side Comparison Container */}
-      <div className="space-y-3">
-        
-        {/* Mobile Horizontal Scroll Hint */}
-        <div className="flex items-center justify-between text-xs text-slate-500 sm:hidden px-1">
-          <span className="flex items-center gap-1.5">
-            <svg className="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-            </svg>
-            Swipe horizontally to compare schemes
-          </span>
-          <span className="text-xs font-semibold text-blue-600">4 Categories</span>
-        </div>
-
-        {/* Side-by-Side Table with Sticky First Column for Smooth Mobile Reading */}
-        <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-2xs">
-          <table className="w-full text-left border-collapse text-xs">
+      <section className="mt-12" aria-labelledby="breakdown-heading">
+        <h2 id="breakdown-heading" className={h2}>Breakdown by route</h2>
+        <p className="mt-1 text-sm text-slate-500">Nepali rupees. Regular, full fee and foreign are constituent campus seats.</p>
+        <div className="mt-4 overflow-x-auto">
+          <table className="w-full text-sm min-w-[640px]">
             <thead>
-              <tr className="border-b border-slate-200 bg-slate-50/90">
-                <th className="sticky left-0 bg-slate-50 p-3.5 sm:p-4 font-semibold text-slate-900 z-10 border-r border-slate-200/60 min-w-[150px] sm:min-w-[180px]">
-                  Financial Component
-                </th>
-                <th className="p-3.5 sm:p-4 font-semibold text-blue-700 min-w-[140px] sm:min-w-[160px]">
-                  Regular (Subsidized)
-                </th>
-                <th className="p-3.5 sm:p-4 font-semibold text-slate-900 min-w-[140px] sm:min-w-[160px]">
-                  Full Fee (Constituent)
-                </th>
-                <th className="p-3.5 sm:p-4 font-semibold text-slate-900 min-w-[140px] sm:min-w-[160px]">
-                  Foreign Students
-                </th>
-                <th className="p-3.5 sm:p-4 font-semibold text-slate-900 min-w-[140px] sm:min-w-[160px]">
-                  Affiliated Colleges
-                </th>
+              <tr className="text-left text-slate-500 border-b-2 border-slate-900">
+                <th scope="col" className="sticky left-0 bg-white py-2 pr-4 font-normal min-w-[180px]">Item</th>
+                {COLUMNS.map(c => (
+                  <th key={c} scope="col" className="py-2 px-4 last:pr-0 font-normal text-right">{c}</th>
+                ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 text-slate-700">
-              
-              {/* Semester Tuition */}
-              <tr>
-                <td className="sticky left-0 bg-white p-3.5 sm:p-4 font-semibold text-slate-900 z-10 border-r border-slate-200/60">
-                  Semester Pure Tuition
-                </td>
-                <td className="p-3.5 sm:p-4 font-mono font-medium">Rs. 2,862</td>
-                <td className="p-3.5 sm:p-4 font-mono font-medium">Rs. 46,854</td>
-                <td className="p-3.5 sm:p-4 font-mono font-medium">Rs. 1,34,754</td>
-                <td className="p-3.5 sm:p-4 font-mono text-slate-500">College Specific</td>
-              </tr>
-
-              {/* All Charges Per Semester */}
-              <tr className="bg-slate-50/40">
-                <td className="sticky left-0 bg-slate-50/90 p-3.5 sm:p-4 font-semibold text-slate-900 z-10 border-r border-slate-200/60">
-                  All Charges / Semester
-                </td>
-                <td className="p-3.5 sm:p-4 font-mono font-medium">Rs. 6,974</td>
-                <td className="p-3.5 sm:p-4 font-mono font-medium">Rs. 52,766</td>
-                <td className="p-3.5 sm:p-4 font-mono font-medium">Rs. 1,47,166</td>
-                <td className="p-3.5 sm:p-4 font-mono text-slate-500">College Specific</td>
-              </tr>
-
-              {/* One-Time Campus Fee */}
-              <tr>
-                <td className="sticky left-0 bg-white p-3.5 sm:p-4 font-semibold text-slate-900 z-10 border-r border-slate-200/60">
-                  One-Time Campus Fee
-                </td>
-                <td className="p-3.5 sm:p-4 font-mono font-medium">Rs. 7,295</td>
-                <td className="p-3.5 sm:p-4 font-mono font-medium">Rs. 1,23,704</td>
-                <td className="p-3.5 sm:p-4 font-mono font-medium">Rs. 2,73,433</td>
-                <td className="p-3.5 sm:p-4 font-mono text-slate-500">Varies (~15k–35k)</td>
-              </tr>
-
-              {/* Refundable Caution Deposit */}
-              <tr className="bg-slate-50/40">
-                <td className="sticky left-0 bg-slate-50/90 p-3.5 sm:p-4 font-semibold text-slate-900 z-10 border-r border-slate-200/60">
-                  Refundable Deposit (Refunded)
-                </td>
-                <td className="p-3.5 sm:p-4 font-mono font-medium">Rs. 3,400</td>
-                <td className="p-3.5 sm:p-4 font-mono font-medium">Rs. 40,000</td>
-                <td className="p-3.5 sm:p-4 font-mono font-medium">Rs. 1,15,000</td>
-                <td className="p-3.5 sm:p-4 font-mono text-slate-500">Varies (~10k–30k)</td>
-              </tr>
-
-              {/* 1st Admission Payment */}
-              <tr className="bg-blue-50/50">
-                <td className="sticky left-0 bg-blue-50/95 p-3.5 sm:p-4 font-semibold text-blue-900 z-10 border-r border-blue-200/60">
-                  1st Admission Payment
-                  <span className="block text-xs font-normal text-blue-700">
-                    Sem 1 + One-Time + Deposit
-                  </span>
-                </td>
-                <td className="p-3.5 sm:p-4 font-mono font-semibold text-blue-700">Rs. 17,669</td>
-                <td className="p-3.5 sm:p-4 font-mono font-semibold text-blue-700">Rs. 2,16,470</td>
-                <td className="p-3.5 sm:p-4 font-mono font-semibold text-blue-700">Rs. 5,35,599</td>
-                <td className="p-3.5 sm:p-4 font-mono text-blue-800">~NPR 2L–4L</td>
-              </tr>
-
-              {/* Remaining 7 Semesters Total */}
-              <tr>
-                <td className="sticky left-0 bg-white p-3.5 sm:p-4 font-semibold text-slate-900 z-10 border-r border-slate-200/60">
-                  Remaining 7 Semesters Dues
-                  <span className="block text-xs font-normal text-slate-500">
-                    7 × All Semester Charges
-                  </span>
-                </td>
-                <td className="p-3.5 sm:p-4 font-mono font-medium">Rs. 48,818</td>
-                <td className="p-3.5 sm:p-4 font-mono font-medium">Rs. 3,69,362</td>
-                <td className="p-3.5 sm:p-4 font-mono font-medium">Rs. 10,30,162</td>
-                <td className="p-3.5 sm:p-4 font-mono text-slate-500">College Specific</td>
-              </tr>
-
-              {/* 4-Year Total Tuition & Institutional Fees */}
-              <tr className="bg-slate-50/70">
-                <td className="sticky left-0 bg-slate-50/95 p-3.5 sm:p-4 font-semibold text-slate-900 z-10 border-r border-slate-200/60">
-                  4-Yr Total Institutional Fees
-                  <span className="block text-xs font-normal text-slate-500">
-                    8 Sems + One-Time (Excl. Deposit)
-                  </span>
-                </td>
-                <td className="p-3.5 sm:p-4 font-mono font-semibold text-slate-900">Rs. 63,087</td>
-                <td className="p-3.5 sm:p-4 font-mono font-semibold text-slate-900">Rs. 5,45,832</td>
-                <td className="p-3.5 sm:p-4 font-mono font-semibold text-slate-900">Rs. 14,50,761</td>
-                <td className="p-3.5 sm:p-4 font-mono font-semibold text-slate-900">≈ NPR 10L–16L</td>
-              </tr>
-
-              {/* Estimated 4-Year Living Cost */}
-              <tr>
-                <td className="sticky left-0 bg-white p-3.5 sm:p-4 font-semibold text-slate-900 z-10 border-r border-slate-200/60">
-                  Est. 4-Yr Living Budget
-                  <span className="block text-xs font-normal text-slate-500">
-                    48 months @ ~10,000/mo
-                  </span>
-                </td>
-                <td className="p-3.5 sm:p-4 font-mono">≈ NPR 4,80,000</td>
-                <td className="p-3.5 sm:p-4 font-mono">≈ NPR 4,80,000</td>
-                <td className="p-3.5 sm:p-4 font-mono">≈ NPR 4,80,000</td>
-                <td className="p-3.5 sm:p-4 font-mono">≈ NPR 4,80,000</td>
-              </tr>
-
-              {/* Total Estimated Investment */}
-              <tr className="bg-emerald-50/60">
-                <td className="sticky left-0 bg-emerald-50/95 p-3.5 sm:p-4 font-semibold text-emerald-900 z-10 border-r border-emerald-200/60">
-                  Total Estimated Investment
-                  <span className="block text-xs font-normal text-emerald-700">
-                    Institutional + Living Combined
-                  </span>
-                </td>
-                <td className="p-3.5 sm:p-4 font-mono font-semibold text-emerald-700 text-sm">
-                  ≈ NPR 5,43,087
-                </td>
-                <td className="p-3.5 sm:p-4 font-mono font-semibold text-emerald-700 text-sm">
-                  ≈ NPR 10,25,832
-                </td>
-                <td className="p-3.5 sm:p-4 font-mono font-semibold text-emerald-700 text-sm">
-                  ≈ NPR 19,30,761
-                </td>
-                <td className="p-3.5 sm:p-4 font-mono font-semibold text-emerald-700 text-sm">
-                  ≈ NPR 14.8L–20.8L
-                </td>
-              </tr>
-
+            <tbody>
+              {ROWS.map(row => (
+                <tr key={row.label} className={row.total ? 'border-t-2 border-slate-900' : 'border-b border-slate-200'}>
+                  <th scope="row" className="sticky left-0 bg-white py-3 pr-4 text-left font-normal align-top">
+                    <span className={`block ${row.total ? 'font-medium text-slate-900' : 'text-slate-900'}`}>{row.label}</span>
+                    {row.note && <span className="block text-sm text-slate-500">{row.note}</span>}
+                  </th>
+                  {row.values.map((v, i) => {
+                    const isNumber = /\d/.test(v.charAt(v.length - 1));
+                    return (
+                      <td
+                        key={i}
+                        className={`py-3 px-4 last:pr-0 text-right align-top whitespace-nowrap ${isNumber ? 'font-mono' : ''} ${
+                          i === 3 ? 'text-slate-500' : row.total ? 'font-medium text-slate-900' : 'text-slate-700'
+                        }`}
+                      >
+                        {v}
+                      </td>
+                    );
+                  })}
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>
-      </div>
+      </section>
 
-      {/* Installment Rules & Hostel Living Guidelines */}
-      <div className="p-5 rounded-2xl border border-slate-200 bg-white shadow-2xs space-y-4">
-        <h3 className="text-sm font-semibold text-slate-900 flex items-center gap-2">
-          <span className="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
-          Constituent Campus Installment & Living Guidelines
-        </h3>
-        
-        <div className="grid md:grid-cols-2 gap-5 text-xs text-slate-600 leading-relaxed">
-          <div className="space-y-2">
-            <h4 className="font-semibold text-slate-900">Constituent Campus Payment Cadence:</h4>
-            <p>
-              For the 2083/084 academic intake, the published fee schedule separates the initial admission payment from subsequent semester dues:
-            </p>
-            <ul className="space-y-1.5 list-disc list-inside bg-slate-50 p-3 rounded-xl border border-slate-200/60">
-              <li>
-                <strong className="text-slate-800">Regular:</strong> First admission payment of <strong>NPR 17,669</strong> (includes Rs. 3,400 refundable deposit).
-              </li>
-              <li>
-                <strong className="text-slate-800">Full Fee:</strong> First admission payment of <strong>NPR 2,16,470</strong> (includes Rs. 40,000 refundable deposit).
-              </li>
-              <li>
-                <strong className="text-slate-800">Foreign:</strong> First admission payment of <strong>NPR 5,35,599</strong> (includes Rs. 1,15,000 refundable deposit).
-              </li>
-            </ul>
-            <p className="text-xs text-slate-500">
-              The first installment is paid at admission confirmation. Semesters 2 through 8 are paid in 6-month cycles prior to each semester start.
-            </p>
-          </div>
-
-          <div className="space-y-2">
-            <h4 className="font-semibold text-slate-900">Hostel Accommodation & Living Costs:</h4>
-            <p>
-              Campus hostel eligibility and allocation depend on each constituent campus's quota system and entrance rank merit lists. Hostel accommodation is subsidized but not guaranteed for all students.
-            </p>
-            <div className="p-3 rounded-xl bg-blue-50/60 border border-blue-200/60 text-xs text-blue-900 space-y-1">
-              <p>
-                <strong>Estimated Off-Campus Living:</strong> ≈ NPR 10,000/month covers food and shared room rent near Pulchowk, Thapathali, WRC, or ERC.
-              </p>
-              <p>
-                <strong>Affiliated Private Colleges:</strong> Must offer 10% mandatory full scholarships to students based strictly on IOE entrance merit rank.
-              </p>
-            </div>
-          </div>
+      <section className="mt-12 grid md:grid-cols-2 gap-x-12 gap-y-8 max-w-4xl" aria-label="Payments and living">
+        <div>
+          <h3 className={h3}>How payments work</h3>
+          <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+            You pay the first payment when you confirm admission, and it includes the refundable deposit. Semesters 2 to 8 are paid every 6 months, before each semester starts.
+          </p>
         </div>
-      </div>
+        <div>
+          <h3 className={h3}>Hostel and living</h3>
+          <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+            Hostel rooms are subsidized but limited, and each campus allots them by its own quota and entrance rank. Off campus, about Rs. 10,000 a month covers food and a shared room near Pulchowk, Thapathali, WRC or ERC.
+          </p>
+          <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+            Affiliated private colleges have to give full scholarships to 10% of their seats, awarded by IOE entrance rank.
+          </p>
+        </div>
+      </section>
 
-      {/* Official Fee Structure Revision Notice */}
-      <div className="p-4 sm:p-5 rounded-2xl border border-amber-200 bg-amber-50/60 text-xs text-amber-900 space-y-2">
-        <h4 className="font-semibold text-sm text-amber-950 flex items-center gap-1.5">
-          <svg className="w-4 h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-          </svg>
-          Official Fee Structure Source & Revision Notice
-        </h4>
-        <p className="leading-relaxed">
-          The constituent-campus figures above are derived strictly from the official <strong>IOE B.E./B.Arch. Booklet 2083</strong> for the <strong>2083/084 academic intake</strong>. Living expenses are illustrative estimates and vary according to personal choices, campus location, and room accommodation. The affiliated-college fee range requires confirmation from each respective college administration.
-        </p>
-        <p className="pt-1 font-medium">
-          <strong>Official primary reference:</strong>{' '}
-          <a
-            href="https://ioe.tu.edu.np/downloads"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-blue-700 underline underline-offset-2 hover:text-blue-900 font-mono"
-          >
-            https://ioe.tu.edu.np/downloads
-          </a>
-        </p>
-      </div>
-
+      <InfoDisclaimer
+        title="How firm these numbers are"
+        text="Constituent campus figures are from the IOE B.E./B.Arch. Booklet 2083 for the 2083/084 intake. Living costs are rough and depend on where and how you live. Confirm affiliated college fees with each college."
+      />
     </div>
   );
 }
