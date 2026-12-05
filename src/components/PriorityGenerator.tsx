@@ -2,6 +2,7 @@ import { useState, type SyntheticEvent } from 'react';
 import { CUTOFFS, CAMPUS_NAMES, ALL_PROGRAMS, AFFILIATED_COLLEGES } from '../data/admissionData';
 import { getPhaseCutoff } from '../utils/calculations';
 import InfoDisclaimer from './common/InfoDisclaimer';
+import RelatedTools from './common/RelatedTools';
 import type { TabId } from './App';
 import type { CampusKey, FeeType, PriorityOption, PriorityLists } from '../types';
 
@@ -237,32 +238,28 @@ export default function PriorityGenerator({ isDark = false, onNavigateTab }: Pri
   return (
     <div className="animate-fadeIn">
       
-      <div className="mb-6">
-        <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white print:text-black tracking-tight">
-          Priority Form Sequence Optimizer
-        </h1>
-        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
-          Generate an optimal Reach, Target, and Safety priority sequence tailored to your rank and aligned with student trends and the official IOE auto-upgrade algorithm.
-        </p>
-      </div>
+      <header className="mb-10 max-w-3xl">
+        <h1 className="text-3xl sm:text-4xl font-semibold text-slate-900 leading-tight tracking-[-0.01em] print:text-black">Priority form optimizer</h1>
+        <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">Build a reach, target and safety order for your counseling form from your rank, past cutoffs and the IOE auto-upgrade rule.</p>
+      </header>
 
       {/* Validation Error Alert */}
       {validationError && (
-        <div className="mb-6 p-4 rounded-xl border border-rose-300 dark:border-rose-700 bg-rose-50 dark:bg-rose-950/40 text-rose-800 dark:text-rose-200 text-xs sm:text-sm flex items-start gap-3 shadow-2xs animate-fadeIn" role="alert">
-          <svg className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <div className="mb-6 p-4 rounded-xl border border-rose-300 bg-rose-50 text-rose-800 text-xs sm:text-sm flex items-start gap-3 shadow-2xs animate-fadeIn" role="alert">
+          <svg className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
           </svg>
           <div>
-            <strong className="font-bold block text-sm mb-0.5">Input Error</strong>
+            <strong className="font-semibold block text-sm mb-0.5">Input Error</strong>
             <span>{validationError}</span>
           </div>
         </div>
       )}
 
-      <form onSubmit={generatePriority} className="bg-slate-50 dark:bg-slate-700 border border-slate-200 dark:border-slate-500 p-4 sm:p-5 rounded-xl print:hidden flex flex-col gap-4">
+      <form onSubmit={generatePriority} className="bg-slate-50 border border-slate-200 p-4 sm:p-5 rounded-xl print:hidden flex flex-col gap-4">
         <div className="grid sm:grid-cols-2 gap-4">
           <div>
-            <label htmlFor="priority-rank-input" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+            <label htmlFor="priority-rank-input" className="block text-xs font-semibold text-slate-700 mb-1.5">
               Your Official IOE Merit Rank <span className="text-rose-500">*</span>
             </label>
             <input 
@@ -271,7 +268,7 @@ export default function PriorityGenerator({ isDark = false, onNavigateTab }: Pri
               inputMode="numeric"
               pattern="[0-9]*"
               placeholder="e.g. 1450" 
-              className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-mono text-base focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-2xs"
+              className="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 font-mono text-base focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-2xs"
               value={priorityRank} 
               onChange={(e) => {
                 setPriorityRank(e.target.value);
@@ -281,11 +278,11 @@ export default function PriorityGenerator({ isDark = false, onNavigateTab }: Pri
               min="1" 
               max="15000"
             />
-            <p className="text-[11px] text-slate-500 mt-1">Accepts any rank between 1 and 15,000.</p>
+            <p className="text-xs text-slate-500 mt-1">Accepts any rank between 1 and 15,000.</p>
           </div>
 
           <div>
-            <label htmlFor="priority-faculty-filter" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+            <label htmlFor="priority-faculty-filter" className="block text-xs font-semibold text-slate-700 mb-1.5">
               Faculty / Discipline Preference
             </label>
             <select
@@ -295,7 +292,7 @@ export default function PriorityGenerator({ isDark = false, onNavigateTab }: Pri
                 setSelectedFaculty(e.target.value);
                 if (priorityRank) calculatePriorities(priorityRank, e.target.value);
               }}
-              className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-2xs"
+              className="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-2xs"
             >
               <option value="ALL">All Disciplines (General Student Trend)</option>
               {ALL_PROGRAMS.map((prog) => (
@@ -304,14 +301,14 @@ export default function PriorityGenerator({ isDark = false, onNavigateTab }: Pri
                 </option>
               ))}
             </select>
-            <p className="text-[11px] text-slate-500 mt-1">Filter by a single faculty or follow the overall student trend.</p>
+            <p className="text-xs text-slate-500 mt-1">Filter by a single faculty or follow the overall student trend.</p>
           </div>
         </div>
 
         <div>
           <button 
             type="submit" 
-            className="w-full py-3 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-semibold text-xs rounded-xl transition-all shadow-xs min-h-[44px]"
+            className="w-full py-3 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-semibold text-xs rounded-xl transition-colors shadow-xs min-h-[44px]"
           >
             Generate Optimized Sequence
           </button>
@@ -322,18 +319,17 @@ export default function PriorityGenerator({ isDark = false, onNavigateTab }: Pri
         <div className="mt-8 space-y-6">
           
           {/* Important Counseling Strategy & Student Interest Banner */}
-          <div className="p-4 sm:p-5 rounded-xl border border-amber-300 dark:border-amber-600/70 bg-amber-50/90 dark:bg-amber-950/40 text-amber-950 dark:text-amber-100 shadow-2xs animate-fadeIn">
+          <div className="p-4 sm:p-5 rounded-xl border border-amber-300 bg-amber-50/90 text-amber-950 shadow-2xs animate-fadeIn">
             <div className="flex items-start gap-3">
-              <span className="text-xl shrink-0 mt-0.5" aria-hidden="true">⚠️</span>
               <div className="space-y-1.5 text-xs sm:text-sm">
-                <h4 className="font-bold text-amber-900 dark:text-amber-200">
-                  Crucial Strategy Notice: Student Trends vs. Your Genuine Passion
+                <h4 className="font-semibold text-amber-900">
+                  Popular choices are not the same as your choices
                 </h4>
-                <p className="leading-relaxed text-amber-900/90 dark:text-amber-200/90">
+                <p className="leading-relaxed text-amber-900/90">
                   This recommended sequence is calculated according to <strong>historical student demand trends and closing cutoff ranks</strong> (e.g., Pulchowk leading campus preference; Computer, Electronics, and Civil leading general applicant volume).
                 </p>
-                <div className="p-2.5 rounded-lg bg-amber-100/70 dark:bg-amber-900/50 border border-amber-200 dark:border-amber-700/60 font-medium">
-                  <strong>⚡ The Fundamental Rule of IOE Priority Counseling:</strong>
+                <div className="p-2.5 rounded-lg bg-amber-100/70 border border-amber-200 font-medium">
+                  <strong>The rule that matters most:</strong>
                   <p className="mt-1">
                     The IOE counseling algorithm operates on an <strong>upwards-only auto-upgrade system</strong>. You can only be promoted to a higher-numbered priority choice; you will <strong>NEVER be allowed to downgrade</strong> to a lower preference once a higher seat is granted.
                   </p>
@@ -345,23 +341,23 @@ export default function PriorityGenerator({ isDark = false, onNavigateTab }: Pri
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 pb-2 border-b border-slate-200 dark:border-slate-800 print:hidden">
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 pb-2 border-b border-slate-200 print:hidden">
             <div>
-              <h3 className="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200">
+              <h3 className="text-xs sm:text-sm font-semibold text-slate-800">
                 Recommended Preference Sequence (Rank #{priorityRank})
               </h3>
-              <p className="text-[11px] text-slate-500">
+              <p className="text-xs text-slate-500">
                 Discipline: {selectedFaculty === 'ALL' ? 'General Student Trend' : selectedFaculty}
               </p>
             </div>
             <button
               onClick={copyToClipboard}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 transition-colors shadow-2xs"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors shadow-2xs"
             >
               {copied ? (
                 <>
-                  <svg className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"/></svg>
-                  <span>Copied to Clipboard!</span>
+                  <svg className="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"/></svg>
+                  <span>Copied</span>
                 </>
               ) : (
                 <>
@@ -376,41 +372,41 @@ export default function PriorityGenerator({ isDark = false, onNavigateTab }: Pri
           <div>
             <div className="flex items-center gap-2 mb-1.5">
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-              <h4 className="font-semibold text-xs sm:text-sm text-emerald-800 dark:text-emerald-300">
+              <h4 className="font-semibold text-xs sm:text-sm text-emerald-800">
                 Tier 1: Ambitious (Reach Choices) — Place at the Very Top
               </h4>
             </div>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mb-2.5">
+            <p className="text-xs text-slate-500 mb-2.5">
               High-prestige choices whose historical cutoffs are slightly ahead of your rank. If vacant seats emerge in subsequent rounds, the auto-upgrade system promotes you here.
             </p>
             <div className="grid gap-2">
               {priorityLists.ambitious.length ? priorityLists.ambitious.map((o, i) => (
-                <div key={i} className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-1.5 text-xs shadow-2xs">
+                <div key={i} className="p-3 rounded-xl border border-slate-200 bg-white flex flex-col sm:flex-row justify-between items-start sm:items-center gap-1.5 text-xs shadow-2xs">
                   <div>
                     <div className="flex items-center gap-1.5 flex-wrap">
-                      <span className="font-semibold text-slate-900 dark:text-white">
+                      <span className="font-semibold text-slate-900">
                         {o.campus === 'Affiliated' ? o.campusName : (CAMPUS_NAMES[o.campus as CampusKey] || o.campusName)}
                       </span>
-                      <span className={`text-[10px] px-1.5 py-0.5 rounded font-medium ${
+                      <span className={`text-xs px-1.5 py-0.5 rounded font-medium ${
                         o.fee === 'Regular'
-                          ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-200'
+                          ? 'bg-emerald-100 text-emerald-800 '
                           : o.fee === 'FullFee'
-                          ? 'bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-200'
-                          : 'bg-indigo-100 text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-200'
+                          ? 'bg-amber-100 text-amber-800 '
+                          : 'bg-indigo-100 text-indigo-800 '
                       }`}>
                         {o.fee === 'FullFee' ? 'Full Fee' : o.fee === 'Regular' ? 'Regular' : 'Affiliated Private'}
                       </span>
                     </div>
-                    <span className="text-slate-500 dark:text-slate-400 block mt-0.5">
+                    <span className="text-slate-500 block mt-0.5">
                       {o.prog} {o.notes ? `• ${o.notes}` : ''}
                     </span>
                   </div>
-                  <span className="font-mono text-[11px] font-medium text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-700/80 px-2 py-0.5 rounded whitespace-nowrap">
+                  <span className="font-mono text-xs font-medium text-slate-600 bg-slate-100 px-2 py-0.5 rounded whitespace-nowrap">
                     Cutoff: ~{o.cutoff}
                   </span>
                 </div>
               )) : (
-                <p className="text-xs text-slate-500 p-3 rounded-lg border border-dashed border-slate-200 dark:border-slate-800">
+                <p className="text-xs text-slate-500 p-3 rounded-lg border border-dashed border-slate-200">
                   No ambitious options identified for this rank bracket.
                 </p>
               )}
@@ -421,41 +417,41 @@ export default function PriorityGenerator({ isDark = false, onNavigateTab }: Pri
           <div>
             <div className="flex items-center gap-2 mb-1.5">
               <span className="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
-              <h4 className="font-semibold text-xs sm:text-sm text-amber-800 dark:text-amber-300">
+              <h4 className="font-semibold text-xs sm:text-sm text-amber-800">
                 Tier 2: Realistic (Target Matches) — Place in the Middle
               </h4>
             </div>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mb-2.5">
+            <p className="text-xs text-slate-500 mb-2.5">
               Programs closely matching your rank bracket where historical admission likelihood is very strong.
             </p>
             <div className="grid gap-2">
               {priorityLists.match.length ? priorityLists.match.map((o, i) => (
-                <div key={i} className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-1.5 text-xs shadow-2xs">
+                <div key={i} className="p-3 rounded-xl border border-slate-200 bg-white flex flex-col sm:flex-row justify-between items-start sm:items-center gap-1.5 text-xs shadow-2xs">
                   <div>
                     <div className="flex items-center gap-1.5 flex-wrap">
-                      <span className="font-semibold text-slate-900 dark:text-white">
+                      <span className="font-semibold text-slate-900">
                         {o.campus === 'Affiliated' ? o.campusName : (CAMPUS_NAMES[o.campus as CampusKey] || o.campusName)}
                       </span>
-                      <span className={`text-[10px] px-1.5 py-0.5 rounded font-medium ${
+                      <span className={`text-xs px-1.5 py-0.5 rounded font-medium ${
                         o.fee === 'Regular'
-                          ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-200'
+                          ? 'bg-emerald-100 text-emerald-800 '
                           : o.fee === 'FullFee'
-                          ? 'bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-200'
-                          : 'bg-indigo-100 text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-200'
+                          ? 'bg-amber-100 text-amber-800 '
+                          : 'bg-indigo-100 text-indigo-800 '
                       }`}>
                         {o.fee === 'FullFee' ? 'Full Fee' : o.fee === 'Regular' ? 'Regular' : 'Affiliated Private'}
                       </span>
                     </div>
-                    <span className="text-slate-500 dark:text-slate-400 block mt-0.5">
+                    <span className="text-slate-500 block mt-0.5">
                       {o.prog} {o.notes ? `• ${o.notes}` : ''}
                     </span>
                   </div>
-                  <span className="font-mono text-[11px] font-medium text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-700/80 px-2 py-0.5 rounded whitespace-nowrap">
+                  <span className="font-mono text-xs font-medium text-slate-600 bg-slate-100 px-2 py-0.5 rounded whitespace-nowrap">
                     Cutoff: ~{o.cutoff}
                   </span>
                 </div>
               )) : (
-                <p className="text-xs text-slate-500 p-3 rounded-lg border border-dashed border-slate-200 dark:border-slate-800">
+                <p className="text-xs text-slate-500 p-3 rounded-lg border border-dashed border-slate-200">
                   No match options available.
                 </p>
               )}
@@ -466,41 +462,41 @@ export default function PriorityGenerator({ isDark = false, onNavigateTab }: Pri
           <div>
             <div className="flex items-center gap-2 mb-1.5">
               <span className="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
-              <h4 className="font-semibold text-xs sm:text-sm text-blue-800 dark:text-blue-300">
+              <h4 className="font-semibold text-xs sm:text-sm text-blue-800">
                 Tier 3: Safety Backups — Place at the Bottom
               </h4>
             </div>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mb-2.5">
+            <p className="text-xs text-slate-500 mb-2.5">
               Reliable safety choices where historical closing ranks are comfortably above your rank, ensuring guaranteed seat enrollment.
             </p>
             <div className="grid gap-2">
               {priorityLists.safety.length ? priorityLists.safety.map((o, i) => (
-                <div key={i} className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-1.5 text-xs shadow-2xs">
+                <div key={i} className="p-3 rounded-xl border border-slate-200 bg-white flex flex-col sm:flex-row justify-between items-start sm:items-center gap-1.5 text-xs shadow-2xs">
                   <div>
                     <div className="flex items-center gap-1.5 flex-wrap">
-                      <span className="font-semibold text-slate-900 dark:text-white">
+                      <span className="font-semibold text-slate-900">
                         {o.campus === 'Affiliated' ? o.campusName : (CAMPUS_NAMES[o.campus as CampusKey] || o.campusName)}
                       </span>
-                      <span className={`text-[10px] px-1.5 py-0.5 rounded font-medium ${
+                      <span className={`text-xs px-1.5 py-0.5 rounded font-medium ${
                         o.fee === 'Regular'
-                          ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-200'
+                          ? 'bg-emerald-100 text-emerald-800 '
                           : o.fee === 'FullFee'
-                          ? 'bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-200'
-                          : 'bg-indigo-100 text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-200'
+                          ? 'bg-amber-100 text-amber-800 '
+                          : 'bg-indigo-100 text-indigo-800 '
                       }`}>
                         {o.fee === 'FullFee' ? 'Full Fee' : o.fee === 'Regular' ? 'Regular' : 'Affiliated Private'}
                       </span>
                     </div>
-                    <span className="text-slate-500 dark:text-slate-400 block mt-0.5">
+                    <span className="text-slate-500 block mt-0.5">
                       {o.prog} {o.notes ? `• ${o.notes}` : ''}
                     </span>
                   </div>
-                  <span className="font-mono text-[11px] font-medium text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-700/80 px-2 py-0.5 rounded whitespace-nowrap">
+                  <span className="font-mono text-xs font-medium text-slate-600 bg-slate-100 px-2 py-0.5 rounded whitespace-nowrap">
                     Cutoff: ~{o.cutoff}
                   </span>
                 </div>
               )) : (
-                <p className="text-xs text-slate-500 p-3 rounded-lg border border-dashed border-slate-200 dark:border-slate-800">
+                <p className="text-xs text-slate-500 p-3 rounded-lg border border-dashed border-slate-200">
                   No safety choices generated.
                 </p>
               )}
@@ -511,39 +507,7 @@ export default function PriorityGenerator({ isDark = false, onNavigateTab }: Pri
       )}
 
       {/* Internal Sitelinks */}
-      {onNavigateTab && (
-        <div className="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800 print:hidden">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-3">
-            Related Tools
-          </h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <button
-              type="button"
-              onClick={() => onNavigateTab('financials')}
-              className="p-3 rounded-xl border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-700 hover:bg-slate-50 dark:hover:bg-slate-600 text-left transition-all group shadow-2xs"
-            >
-              <div className="flex items-center justify-between text-xs font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-300">
-                <span>Fee Breakdown</span>
-                <svg className="w-3.5 h-3.5 opacity-70 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M9 5l7 7-7 7" />
-                </svg>
-              </div>
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigateTab('checklist')}
-              className="p-3 rounded-xl border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-700 hover:bg-slate-50 dark:hover:bg-slate-600 text-left transition-all group shadow-2xs"
-            >
-              <div className="flex items-center justify-between text-xs font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-300">
-                <span>Checklist</span>
-                <svg className="w-3.5 h-3.5 opacity-70 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M9 5l7 7-7 7" />
-                </svg>
-              </div>
-            </button>
-          </div>
-        </div>
-      )}
+      <RelatedTools onNavigate={onNavigateTab} items={[['financials', 'Fees and living costs'], ['checklist', 'Admission checklist']]} />
 
       <InfoDisclaimer 
         isDark={isDark}

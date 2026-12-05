@@ -49,33 +49,21 @@ export default function StudentChecklist({ isDark = false }: StudentChecklistPro
   return (
     <div className="animate-fadeIn">
       
-      <div className="mb-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-            Admissions Roadmap &amp; Action Checklist
-          </h1>
-          <button
-            type="button"
-            onClick={resetAll}
-            className="text-xs text-slate-500 hover:text-rose-500 underline self-start sm:self-auto cursor-pointer"
-          >
-            Reset Progress
-          </button>
-        </div>
-        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
-          Track your milestone progress from entrance application to campus enrollment. Stored privately on your device.
-        </p>
-      </div>
+      <header className="mb-10 max-w-3xl">
+        <h1 className="text-3xl sm:text-4xl font-semibold text-slate-900 leading-tight tracking-[-0.01em] print:text-black">Admission checklist</h1>
+        <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">Track each step from the entrance application to campus enrollment. Your progress is saved on this device only.</p>
+        <button type="button" onClick={resetAll} className="mt-3 text-sm text-slate-500 underline underline-offset-2 hover:text-slate-900 transition-colors">Reset progress</button>
+      </header>
 
       {/* Progress Bar Card */}
-      <div className="p-4 sm:p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800/60 shadow-2xs mb-6">
+      <div className="p-4 sm:p-5 rounded-xl border border-slate-200 bg-white shadow-2xs mb-6">
         <div className="flex justify-between items-center mb-2 text-xs font-semibold">
-          <span className="text-slate-700 dark:text-slate-300">Admission Readiness Progress</span>
-          <span className="text-blue-600 dark:text-blue-400 font-mono">{completedCount} of {totalSteps} Completed ({progressPercent}%)</span>
+          <span className="text-slate-700">Admission Readiness Progress</span>
+          <span className="text-blue-600 font-mono">{completedCount} of {totalSteps} Completed ({progressPercent}%)</span>
         </div>
-        <div className="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+        <div className="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
           <div 
-            className="h-full bg-blue-600 transition-all duration-300 ease-out rounded-full"
+            className="h-full bg-blue-600 transition-colors duration-300 ease-out rounded-full"
             style={{ width: `${progressPercent}%` }}
           />
         </div>
@@ -89,12 +77,12 @@ export default function StudentChecklist({ isDark = false }: StudentChecklistPro
             <div
               key={item.id}
               onClick={() => toggleStep(item.id)}
-              className={`p-3.5 sm:p-4 rounded-xl border transition-all cursor-pointer ${
+              className={`p-3.5 sm:p-4 rounded-xl border transition-colors cursor-pointer ${
                 isDone
                   ? isDark 
                     ? 'bg-emerald-950/20 border-emerald-900/40 opacity-80' 
                     : 'bg-emerald-50/60 border-emerald-200'
-                  : 'bg-white dark:bg-slate-800/60 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 shadow-2xs'
+                  : 'bg-white border-slate-200 hover:border-slate-300 shadow-2xs'
               }`}
             >
               <div className="flex items-start gap-3">
@@ -112,7 +100,7 @@ export default function StudentChecklist({ isDark = false }: StudentChecklistPro
 
                 <div className="flex-1 min-w-0">
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
-                    <span className="text-[11px] font-medium text-slate-500">
+                    <span className="text-xs font-medium text-slate-500">
                       Step {index + 1} • {item.phase}
                     </span>
                   </div>
@@ -122,22 +110,22 @@ export default function StudentChecklist({ isDark = false }: StudentChecklistPro
                     onClick={(e) => e.stopPropagation()}
                     className={`text-xs sm:text-sm font-semibold cursor-pointer block leading-snug ${
                       isDone 
-                        ? 'line-through text-slate-500 dark:text-slate-400' 
-                        : 'text-slate-900 dark:text-white'
+                        ? 'line-through text-slate-500 ' 
+                        : 'text-slate-900 '
                     }`}
                   >
                     {item.title}
                   </label>
 
-                  <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mt-1">
+                  <p className="text-xs text-slate-600 leading-relaxed mt-1">
                     {item.description}
                   </p>
 
                   {item.requiredDocs && item.requiredDocs.length > 0 && (
-                    <div className="mt-2.5 pt-2 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap items-center gap-1.5 text-[11px]">
+                    <div className="mt-2.5 pt-2 border-t border-slate-100 flex flex-wrap items-center gap-1.5 text-xs">
                       <span className="text-slate-500 font-medium">Required:</span>
                       {item.requiredDocs.map((doc, dIdx) => (
-                        <span key={dIdx} className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                        <span key={dIdx} className="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">
                           {doc}
                         </span>
                       ))}
