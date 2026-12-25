@@ -123,4 +123,4 @@ Computer Engineering student at IOE Thapathali Campus. Creator of [IOE Admission
 
 ## 📄 License
 
-This project is licensed under the [MIT License](LICENSE).
+This project is licensed under the MIT License.
