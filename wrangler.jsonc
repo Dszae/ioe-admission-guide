@@ -1,0 +1,9 @@
+{
+  // Without this file, Wrangler sets up the Cloudflare adapter itself and that build fails.
+  // The site is static, so the Worker only needs to serve dist/.
+  "name": "ioe-admission-guide",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": "./dist"
+  }
+}
